@@ -28,3 +28,22 @@ The first was urgent flood repair on the Brahmaputra. It triggers two flags and 
 - That the source files themselves are right. We check that we read them correctly.
 - That every personal name is gone. The scan covers names of individual vendors in the files. A name in a title that belongs to nobody in the vendor list can remain, and a firm can carry its owner's name.
 - That our checks match Cardinal's output. The rules follow Cardinal's published definitions, but Cardinal itself has not been run on this data.
+
+## Phase 2 receipt checks
+
+Compared the API and stored measurements with the source extracts on 28 December. Run from the repository root in the virtual environment.
+
+```
+python -m pipeline.trace AS-2022_DoWR_24682_3 HP-2018_HIMUD_25303_1 HP-2018_PWD_22672_1
+```
+
+All three returned match=true. The window uses completed days between submission timestamps. The displayed bidder count comes from the final list or numberOfTenderers.
+
+| Reference | Raw evidence | Calculation | Award (INR) |
+|---|---|---|---:|
+| AS-2022_DoWR_24682_3 | Assam ZIP, concatinated_csvs/final_2022_DoWR_24682_3.csv, Bid Submission Start/End Date and Bid Number.1 | 7 Apr 2022 10:00 to 12 Apr 14:00 = 5 days 4 hours → 5. One distinct bid, replacing 5 in processed CSV row 30297. | 67,499,654.39 |
+| HP-2018_HIMUD_25303_1 | himachal_ocds/full.jsonl.gz line 2021 | 12 Dec 2018 10:30 to 24 Dec 17:00 UTC = 12 days 6 hours 30 minutes → 12. One bidder. | 4,242,549.61 |
+| HP-2018_PWD_22672_1 | himachal_ocds/full.jsonl.gz line 3026 | 1 Aug 2018 17:00 to 14 Aug 10:45 UTC = 12 days 17 hours 45 minutes → 12. One bidder. | 2,844,388 |
+
+For both Himachal records the fields were tender.tenderPeriod.startDate and endDate, tender.numberOfTenderers and awards[0].value.amount. Both list durationInDays as 120, which is unsuitable for this calculation. All three windows are below 15 days. The Himachal single-bid check depends on the disclosed method mapping. At a 5-day threshold the Assam record's window no longer triggers because the comparison is strict.
+

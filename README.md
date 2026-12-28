@@ -6,11 +6,11 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 > Red flags are reasons to look closer. **They are not proof of corruption.** A tender with no flags is shown as "No defined risk indicators triggered", which does not mean it is clean.
 
-**Status:** the data foundation is built (import, repair, name matching, six red-flag checks, lineage). The website and API are the next step.
+**Phase 2** includes the FastAPI backend, Next.js explorer, overview, quality report and three interactive checks. See [the walkthrough](PHASE_2_REPORT.md).
 
 ## Set up
 
-You need Python 3.12 or newer and about 200 MB of free space.
+Tested with Python 3.12 and Node.js 24. Allow space for npm packages and build output in addition to the data. Run from the paardarshi folder. Skip download and import if you already have the database.
 
 Windows (PowerShell):
 
@@ -33,6 +33,26 @@ python3 -m venv .venv
 The download is about 94 MB. If it stops, run it again and it continues where it left off. The database is written to `data/build/paardarshi.sqlite`. To use PostgreSQL instead, set `DATABASE_URL` and install a PostgreSQL driver.
 
 `build` **replaces every Paardarshi table** in the target database, so point `DATABASE_URL` at a database used only for this project.
+
+## Run the application
+
+Install and build once after setup, repeating the build after frontend changes.
+
+```powershell
+npm --prefix web ci
+npm --prefix web run build
+```
+
+Start both servers on Windows with `.venv\Scripts\python run.py` or on macOS/Linux with `.venv/bin/python run.py`. Stop with Ctrl+C. Open [the app](http://127.0.0.1:3000) once both services are ready. Restart the API after reimporting because it caches a snapshot in memory. The local app works offline after setup. External source links require a connection.
+
+For separate terminals on Windows, run these from the project directory, one per terminal.
+
+```powershell
+.venv\Scripts\python -m uvicorn api:app --host 127.0.0.1 --port 8000
+npm --prefix web start
+```
+
+If the site reports a loading error, check [API health](http://127.0.0.1:8000/api/health), the imported database and whether another process owns either port. Run only one copy. For development use `npm --prefix web run dev` in place of start.
 
 ## Check it yourself
 
