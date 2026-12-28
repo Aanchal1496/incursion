@@ -287,7 +287,9 @@ def flags(tid: str, options=Depends(settings)):
         "Excludes price-stage and award-stage rejections. Review the reasons for disqualification.",["bidders","award_amount"])
     b = db.bids.c
     with engine.connect() as con:
-        rejected["statuses"] = rows(con, select(b.bid_number,b.status,b.is_winner).where(b.tender_id==tid))
+        rejected["statuses"] = rows(con, select(b.bid_number,b.status,b.is_winner,b.vendor_id).where(b.tender_id==tid))
+    for bid in rejected["statuses"]:
+        bid["vendor"] = vendors.get(bid["vendor_id"])
     churn = receipt(5,"Count distinct Corrigendum Title + Corrigendum Type pairs",
         f"At least {ck.LIMITS['corrigenda']['at_least']} changes",
         f"{r['corrigenda']} distinct entries · CSV records {r['amendment_rows']}" if r["corrigenda"] is not None else None,
@@ -380,4 +382,59 @@ def prices(state: Literal["Assam","Himachal Pradesh"]="Assam", q: str="", catego
         stats([r["bidders"] for r in gem if r.get("bidders")])]
     return dict(comparison=comparison,benchmark=benchmarks().get(state),total=len(data),items=data[(page-1)*15:page*15],
                 gem=gem,state=state)
+
+
+@app.get("/api/tenders/{tid}/brief")
+def export_brief(tid: str, download: bool=False, options=Depends(settings)):
+    from fastapi.responses import HTMLResponse
+    from pipeline.brief import brief
+    record = tender(tid,options)
+    headers = {"Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'",
+               "Cache-Control":"no-store"}
+    if download:
+        import re
+        name = re.sub(r"[^a-zA-Z0-9_-]", "_", record["id"])
+        headers["Content-Disposition"] = f'attachment; filename="Paardarshi-{name}.html"'
+    return HTMLResponse(brief(record,options[2]),headers=headers)
+
+
+@app.get("/api/tenders/{tid}/draft")
+def export_draft(tid: str, options=Depends(settings)):
+    from pipeline.brief import draft
+    return {"text": draft(tender(tid,options),options[2])}
+
+
+@lru_cache(maxsize=1)
+def shared_tenders():
+    from itertools import combinations
+    b = db.bids.c
+    participants = defaultdict(set)
+    items = snapshot()[0]
+    with engine.connect() as con:
+        for tid,vid in con.execute(select(b.tender_id,b.vendor_id).where(b.vendor_id.is_not(None))):
+            if items[tid]["state"]=="Assam":
+                participants[tid].add(vid)
+    pairs = defaultdict(list)
+    for tid,ids in participants.items():
+        for pair in combinations(sorted(ids),2):
+            pairs[pair].append(tid)
+    return sorted(((pair,sorted(ids)) for pair,ids in pairs.items() if len(ids)>=2),
+                  key=lambda row:(-len(row[1]),row[0]))
+
+
+@app.get("/api/network")
+def network(q: str=Query("",max_length=120), minimum: int=Query(2,ge=2,le=10000),
+            page: int=Query(1,ge=1), fiscal_year: str=""):
+    items,labels,*_ = snapshot()
+    links = []
+    query = q.strip().casefold()
+    for (a,b),ids in shared_tenders():
+        if query and not any(query in labels[v].casefold() or query in v.casefold() for v in (a,b)):
+            continue
+        if fiscal_year:
+            ids = [tid for tid in ids if items[tid]["fiscal_year"]==fiscal_year]
+        if len(ids)>=minimum:
+            links.append(dict(a=a,b=b,left=labels[a],right=labels[b],ids=ids))
+    links.sort(key=lambda link:-len(link["ids"]))
+    return dict(total=len(links),links=links[(page-1)*8:page*8])
 

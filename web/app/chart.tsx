@@ -14,5 +14,5 @@ export default function Chart({years}:{years:Record<string,number>}){
  const ob=new ResizeObserver(()=>c.resize()); ob.observe(ref.current!)
  return ()=>{ob.disconnect();c.dispose()}
  },[years])
- return <div role="img" aria-label={JSON.stringify(years)} ref={ref} style={{height:225}}/>
+ return <div className="annualChart" role="img" aria-label={JSON.stringify(years)} ref={ref} style={{height:225}}/>
 }

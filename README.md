@@ -6,7 +6,17 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 > Red flags are reasons to look closer. **They are not proof of corruption.** A tender with no flags is shown as "No defined risk indicators triggered", which does not mean it is clean.
 
-**Phase 3** includes six tender checks, award comparisons, buyer and vendor profiles, and a read-only organisation matching queue. See [the walkthrough and GeM limitations](PHASE_3_REPORT.md).
+**Phase 4 · local demo** — Search 46,608 tenders, open six screening receipts, inspect buyer and vendor histories, trace shared bids and export a cited brief or an editable RTI draft. The app does not file requests. No public deployment has been created.
+
+[Project details](docs/project-details.md) · [Four-minute demo](docs/demo-script.md) · [Deployment](docs/deployment.md) · [GeM limitations](PHASE_3_REPORT.md)
+
+![Paardarshi overview with the state and financial year breakdown](docs/screens/overview.jpg)
+
+Open [the Assam flood repair tender](http://127.0.0.1:3000/?view=tender&id=AS-2022_DoWR_24682_3) after startup. Download brief saves standalone HTML including current settings. Printable view supports Print → Save as PDF. Prepare RTI draft creates editable text. Save edits before navigating away. Enter any applicant details privately after download.
+
+![The Assam co-bidding graph and matching list](docs/screens/network.jpg)
+
+The [network](http://127.0.0.1:3000/?view=network) shows eight pairs per page with at least two shared tenders. Select an edge or use the adjacent keyboard-accessible list, then open a tender and compare both vendor codes in its bid statuses. Each pair counts once per tender. Missing vendor IDs are skipped. Repeated co-bidding is not evidence of collusion.
 
 ## Set up
 
@@ -17,8 +27,7 @@ Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m pipeline.download
-.venv\Scripts\python -X utf8 -m pipeline.build
+.venv\Scripts\python -m pipeline.prepare
 ```
 
 Mac or Linux:
@@ -26,13 +35,12 @@ Mac or Linux:
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pipeline.download
-.venv/bin/python -m pipeline.build
+.venv/bin/python -m pipeline.prepare
 ```
 
 The download is about 94 MB. If it stops, run it again and it continues where it left off. The database is written to `data/build/paardarshi.sqlite`. To use PostgreSQL instead, set `DATABASE_URL` and install a PostgreSQL driver.
 
-`build` **replaces every Paardarshi table** in the target database, so point `DATABASE_URL` at a database used only for this project.
+`pipeline.prepare` runs download, build, verification and coverage. The build step **replaces every Paardarshi table** in the target database, so point `DATABASE_URL` at a database used only for this project.
 
 ## Upgrade an existing Phase 2 database
 
@@ -71,6 +79,8 @@ If the site reports a loading error, check [API health](http://127.0.0.1:8000/ap
 Results of the last full run are in [docs/verification.md](docs/verification.md).
 
 ## Data sources
+
+The [GeM sample](config/gem.json) is a minimal public field extract from [one tender result](https://bidplus.gem.gov.in/bidding/bid/getBidResultView/4998953), credited to GeM. The mixed equipment example is excluded from unit prices. No bulk redistribution licence is assumed. See [method and limitations](PHASE_3_REPORT.md).
 
 | Source | What we use it for | Licence |
 |---|---|---|

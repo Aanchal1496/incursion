@@ -47,3 +47,14 @@ All three returned match=true. The window uses completed days between submission
 
 For both Himachal records the fields were tender.tenderPeriod.startDate and endDate, tender.numberOfTenderers and awards[0].value.amount. Both list durationInDays as 120, which is unsuitable for this calculation. All three windows are below 15 days. The Himachal single-bid check depends on the disclosed method mapping. At a 5-day threshold the Assam record's window no longer triggers because the comparison is strict.
 
+
+## Phase 4 · 28 December 2026
+
+- `python -m pytest -q --tb=short` returned 99 passed in 58.76 seconds, with a Starlette warning about its httpx test adapter. The export tests cover the draft, attachment, escaping, threshold changes, missing inputs, privacy and co-bid evidence.
+- The privacy check scans the rendered brief, generated draft and representative JSON responses. Typed numeric totals and amounts are skipped for phone matching in JSON because ten-digit amounts can resemble phone numbers. All text fields remain in scope. This is sample coverage and does not guarantee perfect redaction.
+- `python -m pipeline.trace AS-2022_DoWR_24682_3` independently matched 5 days, one bidder, INR 74,999,615 estimated and INR 67,499,654.39 awarded.
+- `npm --prefix web run build` succeeded, including TypeScript checks. The browser displayed 46,608 tenders and 29,118 with at least one of the six active indicators at default settings. Four checks could be evaluated for the flood tender, two triggered. Both brief and draft download events fired.
+- The graph listed 7,560 pairs sharing at least two Assam tenders. Independent SQL found 51 and 47 distinct shared tender IDs for the top two pairs. Selecting the second pair opened a list of 47. The bid evidence for 2021_APDCL_22792_1 contained both AS-V00188 and AS-V00195.
+- The final dashboard screenshot confirms the annual bar chart renders. The local browser exercise did not submit an RTI, print to a physical device or publish anything.
+- No Docker runtime was available for a Compose smoke test. Hosted services, public links and the video remain outside this local release.
+- An isolated run of python -m pipeline.prepare from the four cached source files built 46,608 tenders and produced a byte-identical coverage report. No fresh network download was tested.
