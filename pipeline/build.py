@@ -105,6 +105,8 @@ def main() -> dict:
     stats["changes"] = dict(Counter(c["rule"] for c in all_changes))
     stats["seconds"] = round(time.time() - t0, 1)
     (BUILD / "stats.json").write_text(json.dumps(stats, indent=2, default=str), encoding="utf-8")
+    from .amendments import build as build_amendment_index
+    build_amendment_index()
     return stats
 
 

@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 
 from sqlalchemy import func, select
 
-from . import checks
+from . import amendments, checks
 from .db import ROOT, awards, changes, engine, sources, tenders, vendors
 
 BUILD = ROOT / "data" / "build"
@@ -16,17 +16,23 @@ NAMES = {"short_window": "Short bidding window (under 15 days)", "very_short": "
 
 def evaluate(conn) -> tuple[dict, dict, dict]:
     rows = [dict(r) for r in conn.execute(select(tenders)).mappings()]
+    index = json.loads(amendments.PATH.read_text()) if amendments.PATH.exists() else {}
+    foreign = set(conn.scalars(select(awards.c.tender_id).where(awards.c.is_winner, awards.c.currency != "INR")))
     by_state = defaultdict(list)
     for t in rows:
+        groups = index.get(t["id"])
+        t["corrigenda"] = len(groups) if groups is not None else None
         by_state[t["state"]].append(t)
     award_rows = [dict(r) for r in conn.execute(select(awards.c.vendor_id, awards.c.amount, awards.c.currency, awards.c.is_winner, tenders.c.state, tenders.c.buyer, tenders.c.fiscal_year)
                                                 .join(tenders, tenders.c.id == awards.c.tender_id)).mappings()]
     results, reasons, fences = defaultdict(Counter), defaultdict(Counter), {}
     for state, items in by_state.items():
-        fences[state] = checks.upper_fence([r for r in map(checks.award_ratio, items) if r])
+        fences[state] = checks.upper_fence([r for t in items if t["id"] not in foreign
+                                             and (r := checks.award_ratio(t))
+                                             and r <= checks.LIMITS["award_over_estimate"]["placeholder_above"]])
         for t in items:
-            answers = {"short_window": checks.short_window(t), "single_bid": checks.single_bid(t), "award_over_estimate": checks.award_over_estimate(t, fences[state]),
-                       "others_disqualified": checks.others_disqualified(t), "corrigenda": checks.corrigendum_churn(t)}
+            answers = {"short_window": checks.short_window(t), "single_bid": checks.single_bid(t), "award_over_estimate": (checks.NO_DATA, "Non-INR award excluded") if t["id"] in foreign else checks.award_over_estimate(t, fences[state]),
+                       "others_disqualified": (checks.NO_DATA,"Multiple winning bids") if t["award_basis"]=="several_awards" else checks.others_disqualified(t), "corrigenda": checks.corrigendum_churn(t)}
             for name, (answer, reason) in answers.items():
                 results[state, name][answer] += 1
                 if answer == checks.NO_DATA:

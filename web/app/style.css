@@ -65,3 +65,13 @@ button,a.inline-flex{padding:10px 17px}
 .math{background:#f1f7fa;border-left:3px solid #117965;padding:15px;line-height:1.8}
 @media(max-width:1100px){.metrics,.filters{grid-template-columns:1fr 1fr}.pair{display:block}}
 @media(max-width:820px){aside{position:static;width:auto;padding:14px}nav{display:flex;gap:5px;flex-wrap:wrap}nav a{font-size:12px;padding:8px;gap:5px}aside small,footer{display:none}main{margin:0;padding:16px}.timeline{grid-template-columns:1fr 1fr}section,form,.metrics section{padding:12px}.metrics,.filters{gap:8px}.metrics svg{float:none}.rate{font-size:12px}header a.inline-flex{display:none}.metrics strong{font-size:19px}td:has(.subject){min-width:175px}}
+
+.plot{position:relative;margin:24px 14px 10px;height:165px;border-bottom:1px solid #a9bccb;background:repeating-linear-gradient(to right,#eef3f7 0 1px,transparent 1px 10%)}
+.plot>*{position:absolute;height:100%}
+.quartiles{background:#d7f1e7}
+.median{border-left:2px solid #32735e}
+.fence{border-left:2px dashed #be6009}
+.dot{height:12px;width:12px;border-radius:50%;background:#107b6e;transform:translateX(-50%);border:1px solid white}
+.dot.high{background:#be6009}
+.dot:hover,.dot:focus-visible{outline:3px solid #132d48}
+@media(max-height:600px){aside{overflow:auto}footer{display:none}}

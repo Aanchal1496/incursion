@@ -6,7 +6,7 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 > Red flags are reasons to look closer. **They are not proof of corruption.** A tender with no flags is shown as "No defined risk indicators triggered", which does not mean it is clean.
 
-**Phase 2** includes the FastAPI backend, Next.js explorer, overview, quality report and three interactive checks. See [the walkthrough](PHASE_2_REPORT.md).
+**Phase 3** includes six tender checks, award comparisons, buyer and vendor profiles, and a read-only organisation matching queue. See [the walkthrough and GeM limitations](PHASE_3_REPORT.md).
 
 ## Set up
 
@@ -33,6 +33,10 @@ python3 -m venv .venv
 The download is about 94 MB. If it stops, run it again and it continues where it left off. The database is written to `data/build/paardarshi.sqlite`. To use PostgreSQL instead, set `DATABASE_URL` and install a PostgreSQL driver.
 
 `build` **replaces every Paardarshi table** in the target database, so point `DATABASE_URL` at a database used only for this project.
+
+## Upgrade an existing Phase 2 database
+
+Run `.venv\Scripts\python -m pipeline.amendments` once on Windows or `.venv/bin/python -m pipeline.amendments` on macOS/Linux. This reads the ZIP in place and rebuilds the amendment row index without replacing any database table. New imports build it automatically. Run `python -m pipeline.coverage` in the same environment to refresh the coverage report.
 
 ## Run the application
 

@@ -47,8 +47,8 @@ Percentages are of the tenders that could be checked.
 | Single bid | 29,761 | 3,158 | 10.6% | 13,056 |
 | Vendor concentration (buyer-years) | 122 | 26 | 21.3% | 173 |
 | Award far above estimate | 3,123 | 89 | 2.8% | 39,694 |
-| All other bids rejected | 3,402 | 245 | 7.2% | 39,415 |
-| Three or more corrigenda | 39,411 | 1,148 | 2.9% | 3,406 |
+| All other bids rejected | 3,247 | 245 | 7.5% | 39,570 |
+| Three or more corrigenda | 16,740 | 1,148 | 6.9% | 26,077 |
 
 Cutoff for "award far above estimate": 1.15 times the estimate (Q3 + 1.5 × IQR for this state).
 
@@ -57,8 +57,8 @@ Why checks could not run:
 - Short bidding window (under 15 days): no usable bid submission start and end dates (3,407)
 - Single bid: source states 0 bidders, which can mean none yet or not recorded (3,608); bidder count is not final at stage 'To be Opened' (3,480); tender was cancelled or re-tendered (2,423); no bidder count in the source (2,020); bidder count is not final at stage 'Technical Bid Opening' (952); method 'Limited' is not an open or selective procedure (395)
 - Award far above estimate: award amount not identifiable (39,231); no estimate in the source (459); estimate looks like a placeholder, far below the award (4)
-- All other bids rejected: no bidder list in the source (36,027); no award recorded (3,204); only one bid was received (184)
-- Three or more corrigenda: no corrigendum list in the source (3,406)
+- All other bids rejected: no bidder list in the source (36,027); no award recorded (3,204); only one bid was received (184); Multiple winning bids (155)
+- Three or more corrigenda: no corrigendum list in the source (26,077)
 
 ### Himachal Pradesh
 
@@ -68,7 +68,7 @@ Why checks could not run:
 | of which very short (under 7 days) | 3,791 | 293 | 7.7% | 0 |
 | Single bid | 3,771 | 128 | 3.4% | 20 |
 | Vendor concentration (buyer-years) | 180 | 46 | 25.6% | 179 |
-| Award far above estimate | 3,630 | 101 | 2.8% | 161 |
+| Award far above estimate | 3,629 | 102 | 2.8% | 162 |
 | All other bids rejected | 0 | 0 | n/a | 3,791 |
 | Three or more corrigenda | 0 | 0 | n/a | 3,791 |
 
@@ -77,7 +77,7 @@ Cutoff for "award far above estimate": 1.81 times the estimate (Q3 + 1.5 × IQR 
 Why checks could not run:
 
 - Single bid: no bidder count in the source (20)
-- Award far above estimate: award amount not identifiable (122); no estimate in the source (31); estimate looks like a placeholder, far below the award (8)
+- Award far above estimate: award amount not identifiable (122); no estimate in the source (31); estimate looks like a placeholder, far below the award (8); Non-INR award excluded (1)
 - All other bids rejected: no bidder list in the source (3,791)
 - Three or more corrigenda: no corrigendum list in the source (3,791)
 

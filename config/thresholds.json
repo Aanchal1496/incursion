@@ -1,4 +1,5 @@
 {
+  "unit_price": {"min_peers": 5, "iqr_multiplier": 1.5, "quantity_factor": 2},
   "short_window": {"days_below": 15, "very_short_below": 7},
   "single_bid": {"bidders_equal": 1},
   "concentration": {"share_above": 0.5, "min_awards": 5},
