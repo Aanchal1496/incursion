@@ -1,0 +1,8 @@
+{
+  "short_window": {"days_below": 15, "very_short_below": 7},
+  "single_bid": {"bidders_equal": 1},
+  "concentration": {"share_above": 0.5, "min_awards": 5},
+  "award_over_estimate": {"iqr_multiplier": 1.5, "min_peers": 20, "placeholder_above": 10},
+  "others_disqualified": {"min_bidders": 2},
+  "corrigenda": {"at_least": 3}
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paardarshi: Project Details</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm; @bottom-left { content: "Paardarshi  |  Team Hula Hoops  |  Incursion 2027, GW-1"; font: 8.5pt Calibri, Arial, sans-serif; color: #5b6275; } @bottom-right { content: counter(page) " of " counter(pages); font: 8.5pt Calibri, Arial, sans-serif; color: #5b6275; } }
+:root { --navy: #0f1429; --green: #1e8e3e; --deep: #12612b; --pale: #e9f5ec; --line: #d9dce5; --muted: #555c70; --gold: #8a6508; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.45 Calibri, Arial, sans-serif; color: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+header { border-top: 7px solid var(--navy); padding-top: 14px; margin-bottom: 4px; }
+h1 { font: 700 34pt/1.05 Cambria, Georgia, serif; margin: 0 0 4px; }
+.sub { font: 700 14pt/1.3 Cambria, Georgia, serif; color: var(--deep); margin: 0 0 10px; }
+.meta { color: var(--muted); margin: 0; }
+h2 { font: 700 15.5pt/1.2 Cambria, Georgia, serif; margin: 21px 0 7px; break-after: avoid; }
+h2 span { color: var(--green); margin-right: 7px; }
+h3 { font: 700 11pt/1.3 Calibri, Arial, sans-serif; margin: 12px 0 4px; break-after: avoid; }
+p { margin: 0 0 7px; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 8px; padding-left: 19px; }
+li { margin-bottom: 3px; }
+li::marker { color: var(--green); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; line-height: 1.36; }
+th { text-align: left; font-weight: 700; color: var(--deep); border-bottom: 1.5px solid var(--green); padding: 4px 8px 4px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.built, .next, .later { font-weight: 700; white-space: nowrap; }
+.built { color: var(--green); } .next { color: var(--gold); } .later { color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 10px 0 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); break-inside: avoid; }
+.facts div { padding: 8px 10px 8px 0; font-size: 9.5pt; line-height: 1.3; color: var(--muted); }
+.facts b { display: block; font: 700 18pt/1.15 Cambria, Georgia, serif; color: var(--deep); }
+.note { background: var(--pale); padding: 8px 12px; margin: 8px 0 10px; break-inside: avoid; }
+.note p:last-child { margin: 0; }
+.keep { break-inside: avoid; }
+svg { display: block; width: 100%; height: auto; margin: 6px 0 8px; break-inside: avoid; }
+svg text { font-family: Calibri, Arial, sans-serif; fill: #0f1429; }
+.small { font-size: 9pt; color: var(--muted); }
+a { color: #1a56b8; text-decoration: none; }
+code { font: 9pt Consolas, monospace; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+<h1>Paardarshi</h1>
+<p class="sub">Every flag comes with a receipt.</p>
+<p class="meta">Team Hula Hoops, Shah and Anchor Kutchhi Engineering College, Mumbai<br>Incursion 2027 &nbsp;|&nbsp; Glass Wall (Transparency) &nbsp;|&nbsp; Problem statement GW-1 &nbsp;|&nbsp; Status as of 28 December 2026</p>
+</header>
+
+<h2><span>1</span>Project Title</h2>
+<p><b>Paardarshi: Public Procurement Integrity and Price-Anomaly Explorer.</b> <i>Paardarshi</i> is Hindi for &ldquo;transparent&rdquo;.</p>
+
+<h2><span>2</span>One-Line Description</h2>
+<p>A public website that turns messy Indian tender records into red flags anyone can check, each with a receipt showing the formula, the values and the source record behind it.</p>
+
+<h2><span>3</span>Project Overview</h2>
+<p>Government tenders in India are public, but they are spread over many portals, full of errors and hard to read. Paardarshi collects real tender records, repairs them, runs fixed checks on them, and explains the result in plain words. It does not accuse anyone. It shows where to look and gives the proof needed to ask a good question.</p>
+<div class="facts">
+<div><b>46,608</b>real tenders loaded from Assam and Himachal Pradesh</div>
+<div><b>6 checks</b>running on real data, each with an open formula</div>
+<div><b>2,109</b>tenders had both a short bidding window and a single bidder</div>
+<div><b>1,500 / 1,500</b>random tenders matched their raw file when re-read</div>
+</div>
+<p><b>Where we are:</b> the data foundation is built and tested. The website and its API come next. In this document, <span class="built">Built</span> means working today, <span class="next">Next</span> is the current phase, and <span class="later">Planned</span> comes after that.</p>
+
+<h2><span>4</span>Problem Statement</h2>
+<p>Public procurement is about 20&ndash;22% of India&rsquo;s GDP, according to the GW-1 problem statement. The records are public, but the answers are not:</p>
+<ul>
+<li><b>Scattered.</b> GeM, CPPP and state portals each use their own format, and there is no simple way to search across them.</li>
+<li><b>Messy.</b> In one public Assam file, about 9,100 tenders had a wrong or missing publish date, and many had a wrong bidder count. In Himachal, about 70 public works offices are written in 360 different ways.</li>
+<li><b>Hard to read.</b> One tender PDF can run to 80 pages of terms such as L1, BOQ and corrigendum.</li>
+<li><b>Hard to trust.</b> A &ldquo;risk score&rdquo; with no visible formula cannot be checked or quoted.</li>
+</ul>
+<p>So simple questions, such as &ldquo;Who won the contract for my road, and was there any competition?&rdquo;, can take weeks of manual work.</p>
+
+<div class="keep"><h2><span>5</span>Proposed Solution</h2>
+<ol>
+<li><b>Clean the records.</b> Read the raw files, repair dates, amounts and codes, and join different spellings of the same office or company. Keep the raw value beside every fix.</li>
+<li><b>Check for red flags.</b> Run fixed rules based on published guidance. Each answer is <i>triggered</i>, <i>not triggered</i> or <i>not enough data</i>, with the reason.</li>
+<li><b>Compare prices.</b> Set a unit price against similar items, and only when the items are truly comparable.</li>
+<li><b>Explain in plain words.</b> Show the tender&rsquo;s story on a timeline, explain the jargon, and attach a receipt to every flag.</li>
+</ol>
+<div class="note"><p><b>Red flags are not proof of corruption.</b> A tender with no flags is shown as &ldquo;No defined risk indicators triggered&rdquo;, never as &ldquo;clean&rdquo;.</p></div></div>
+
+<h2><span>6</span>Target Users</h2>
+<table>
+<thead><tr><th style="width:23%">User</th><th style="width:34%">Their question</th><th>What Paardarshi gives them</th></tr></thead>
+<tbody>
+<tr><td><b>Citizens</b></td><td>Who won the contract for my road?</td><td>A short summary of what was bought, who won, for how much and what was flagged</td></tr>
+<tr><td><b>Journalists and RTI users</b></td><td>Why does one vendor keep winning?</td><td>A brief with tender numbers, calculations and sources, ready to quote</td></tr>
+<tr><td><b>Public auditors</b></td><td>Which files should I open first?</td><td>Tenders listed by how many separate checks were triggered</td></tr>
+<tr><td><b>Small business bidders</b></td><td>What does the government usually pay?</td><td>Price ranges and typical bidder numbers for similar items</td></tr>
+</tbody></table>
+
+<h2><span>7</span>Core User Journey</h2>
+<p>A resident wants to know about a flood repair contract near their village.</p>
+<table>
+<thead><tr><th style="width:17%">Step</th><th style="width:41%">What the user does</th><th>What they see</th></tr></thead>
+<tbody>
+<tr><td><b>1. Search</b></td><td>Types &ldquo;Brahmaputra flood&rdquo;</td><td>Matching tenders with buyer, value and flags</td></tr>
+<tr><td><b>2. Open</b></td><td>Picks a tender</td><td>A plain-English summary and a timeline</td></tr>
+<tr><td><b>3. Question</b></td><td>Notices &ldquo;Single bid&rdquo; and &ldquo;Short window&rdquo;</td><td>What each flag means and how common it is</td></tr>
+<tr><td><b>4. Verify</b></td><td>Opens the receipt</td><td>Formula, limit, actual values, source file and record</td></tr>
+<tr><td><b>5. Act</b></td><td>Exports a draft RTI request</td><td>An editable draft with every number filled in and cited</td></tr>
+</tbody></table>
+
+<h2><span>8</span>Main Features</h2>
+<table>
+<thead><tr><th style="width:27%">Feature</th><th>What it does</th><th style="width:11%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>Import and repair</b></td><td>Reads nested OCDS files and about 39,500 raw tender files, and fixes or rejects bad values</td><td class="built">Built</td></tr>
+<tr><td><b>Name matching</b></td><td>Joins spellings of the same office or company, and lists doubtful pairs for a person to review</td><td class="built">Built</td></tr>
+<tr><td><b>Six red-flag checks</b></td><td>Fixed rules, with every limit kept in one open settings file</td><td class="built">Built</td></tr>
+<tr><td><b>Full trail</b></td><td>Links every tender to its source file, and logs repairs with the raw value, the new value and the reason</td><td class="built">Built</td></tr>
+<tr><td><b>Privacy by default</b></td><td>Hides the names of individual contractors, and never reads officials&rsquo; contact details</td><td class="built">Built</td></tr>
+<tr><td><b>Search and filters</b></td><td>Find tenders by item, buyer, vendor, year or flag</td><td class="next">Next</td></tr>
+<tr><td><b>Flag receipts</b></td><td>Show the formula, limit, values and source record on the page</td><td class="next">Next</td></tr>
+<tr><td><b>Timeline and summary</b></td><td>Tell the tender&rsquo;s story in plain English, with jargon explained</td><td class="next">Next</td></tr>
+<tr><td><b>Price comparison</b></td><td>Compare unit prices for the same item, using a small public GeM sample</td><td class="later">Planned</td></tr>
+<tr><td><b>RTI-ready export</b></td><td>Create a cited brief and a draft RTI request. The user reviews and files it</td><td class="later">Planned</td></tr>
+</tbody></table>
+<h3>What the six checks found</h3>
+<p>Each cell shows how many tenders were flagged out of those that could be checked.</p>
+<table>
+<thead><tr><th style="width:24%">Check</th><th>Rule</th><th class="num" style="width:20%">Assam</th><th class="num" style="width:19%">Himachal</th></tr></thead>
+<tbody>
+<tr><td><b>Short bidding window</b></td><td>Under 15 full days to submit a bid</td><td class="num">24,518 of 39,410</td><td class="num">1,705 of 3,791</td></tr>
+<tr><td><b>Single bid</b></td><td>One bidder in a competitive tender</td><td class="num">3,158 of 29,761</td><td class="num">128 of 3,771</td></tr>
+<tr><td><b>Vendor concentration*</b></td><td>One vendor gets over half of a buyer&rsquo;s spend in a year, with at least 5 awards</td><td class="num">26 of 122</td><td class="num">46 of 180</td></tr>
+<tr><td><b>Award far above estimate</b></td><td>Unusually high compared with other tenders in that state (above Q3 + 1.5 &times; IQR)</td><td class="num">89 of 3,123</td><td class="num">101 of 3,630</td></tr>
+<tr><td><b>All other bids rejected</b></td><td>Every bid except the winner&rsquo;s was knocked out before prices were compared</td><td class="num">245 of 3,402</td><td class="num">No data</td></tr>
+<tr><td><b>Many corrigenda</b></td><td>Three or more changes to the tender notice</td><td class="num">1,148 of 39,411</td><td class="num">No data</td></tr>
+</tbody></table>
+<p class="small">* Counted per buyer per year, not per tender. The first two checks and &ldquo;All other bids rejected&rdquo; follow the published definitions of OCDS Cardinal indicators R003, R018 and R035. Himachal marks almost every tender as &ldquo;limited&rdquo;; we treat these as open tenders, and the single-bid count there depends on that.</p>
+
+<h2><span>9</span>App Pages</h2>
+<table>
+<thead><tr><th style="width:27%">Page</th><th>What is on it</th></tr></thead>
+<tbody>
+<tr><td><b>1. Explorer</b></td><td>Search box, filters, results list and links that can be shared</td></tr>
+<tr><td><b>2. Tender page</b></td><td>Summary, timeline, flags with receipts, raw and cleaned values, source record</td></tr>
+<tr><td><b>3. Prices</b></td><td>Price spread for one item, the tenders compared, and records left out with the reason</td></tr>
+<tr><td><b>4. Data quality</b></td><td>What was imported, repaired and rejected, which checks could run, sources and limits</td></tr>
+<tr><td><b>5. RTI export</b></td><td>A cited brief and an editable RTI draft</td></tr>
+<tr><td><b>6. Buyer and vendor page</b></td><td>Awards by year, share of spending, and known spellings for organisations</td></tr>
+<tr><td><b>7. Co-bidding network</b></td><td>Which vendors often bid together, with the tenders behind every link</td></tr>
+</tbody></table>
+
+<div class="keep"><h2><span>10</span>MVP Pages</h2>
+<p>The Round 2 version needs pages 1 to 5: <b>Explorer, Tender page, Prices, Data quality</b> and <b>RTI export</b>. Pages 6 and 7 follow if time allows. The MVP is ready when:</p>
+<ul>
+<li>a visitor can go from a search to a flagged tender and its source record in under two minutes;</li>
+<li>every flag on screen shows its formula, limit, values and source fields;</li>
+<li>tenders with no flags, and checks with too little data, are clearly labelled;</li>
+<li>everything on screen comes from real public records, with no sample data.</li>
+</ul>
+<p>The Prices page depends on collecting a small GeM sample within the site&rsquo;s rules. If that is not possible, the page will say that there is no price data.</p></div>
+
+<h2><span>11</span>Advanced Features</h2>
+<ul>
+<li><b>Co-bidding network:</b> groups of vendors that keep bidding together. Assam&rsquo;s 25,975 bid records make this possible.</li>
+<li><b>Tender PDF reader:</b> pulls out specifications, eligibility rules and brand requirements that may limit competition.</li>
+<li><b>Adjustable limits:</b> change a limit, such as 15 days to 21, and see the results update.</li>
+<li><b>Alerts:</b> follow a buyer, district or item and hear about new tenders.</li>
+<li><b>Hindi and other languages:</b> summaries in the language people use.</li>
+<li><b>Cost overrun check:</b> only once a source publishes final payments. None of our current sources does.</li>
+</ul>
+
+<h2><span>12</span>Suggested Technology Stack</h2>
+<table>
+<thead><tr><th style="width:20%">Layer</th><th style="width:29%">Tool</th><th>Why</th><th style="width:11%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>Data pipeline</b></td><td>Python 3.12</td><td>Reads nested JSON and thousands of raw files; a full rebuild takes just over a minute</td><td class="built">Built</td></tr>
+<tr><td><b>Name matching</b></td><td>RapidFuzz</td><td>Fast fuzzy text matching that runs offline</td><td class="built">Built</td></tr>
+<tr><td><b>Database</b></td><td>SQLite, then PostgreSQL</td><td>SQLite lets any judge run it locally; PostgreSQL is for the live site</td><td class="built">SQLite built</td></tr>
+<tr><td><b>API</b></td><td>FastAPI</td><td>Works directly with the Python checks and documents itself</td><td class="next">Next</td></tr>
+<tr><td><b>Website</b></td><td>Next.js with TypeScript</td><td>Fast pages that can be shared and found by search engines</td><td class="next">Next</td></tr>
+<tr><td><b>Charts</b></td><td>Apache ECharts</td><td>Handles price spreads and network graphs</td><td class="later">Planned</td></tr>
+<tr><td><b>Hosting</b></td><td>Vercel, Render, Supabase</td><td>Each has a free plan that should suit a demo</td><td class="later">Planned</td></tr>
+</tbody></table>
+
+<h2><span>13</span>AI Agent Workflow</h2>
+<p><b>Our rule: AI may reword a finding. It never creates, removes or ranks a flag.</b> Each agent has one job and passes its result to the next. The first four use fixed rules, not AI models, so the same data always gives the same answer.</p>
+<svg viewBox="0 0 680 92" role="img" aria-label="Workflow: import, repair, match, check, explain, then a person reviews">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1e8e3e"/></marker></defs>
+<g fill="#e9f5ec" stroke="#1e8e3e"><rect x="1" y="14" width="92" height="44" rx="4"/><rect x="118" y="14" width="92" height="44" rx="4"/><rect x="235" y="14" width="92" height="44" rx="4"/><rect x="352" y="14" width="92" height="44" rx="4"/></g>
+<rect x="469" y="14" width="92" height="44" rx="4" fill="#fff" stroke="#8a6508" stroke-dasharray="4 3"/><rect x="586" y="14" width="92" height="44" rx="4" fill="#0f1429"/>
+<g stroke="#1e8e3e" stroke-width="1.6" marker-end="url(#a)"><path d="M94 36H116"/><path d="M211 36H233"/><path d="M328 36H350"/><path d="M445 36H467"/><path d="M562 36H584"/></g>
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="47" y="41">Import</text><text x="164" y="41">Repair</text><text x="281" y="41">Match</text><text x="398" y="41">Check</text><text x="515" y="41">Explain</text><text x="632" y="41" style="fill:#fff">Person</text></g>
+<g font-size="11.5" text-anchor="middle"><text x="222" y="80" style="fill:#12612b">Fixed rules, built</text><text x="515" y="80" style="fill:#8a6508">Templates, optional AI</text><text x="632" y="80" style="fill:#555c70">Decides</text></g>
+<path d="M1 66H444" stroke="#1e8e3e"/>
+</svg>
+<table>
+<thead><tr><th style="width:19%">Agent</th><th>Job</th><th style="width:27%">Method</th><th style="width:11%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>Import agent</b></td><td>Downloads the source files, checks they are complete and reads only the allowed fields</td><td>Fixed rules</td><td class="built">Built</td></tr>
+<tr><td><b>Repair agent</b></td><td>Fixes dates, amounts and mismatched rows, and logs what it changed</td><td>Fixed rules</td><td class="built">Built</td></tr>
+<tr><td><b>Matching agent</b></td><td>Joins spellings of one office or company, and sends doubtful pairs to a person</td><td>Fuzzy matching with limits</td><td class="built">Built</td></tr>
+<tr><td><b>Checking agent</b></td><td>Runs the six checks and gives the reason for each answer</td><td>Fixed rules</td><td class="built">Built</td></tr>
+<tr><td><b>Explaining agent</b></td><td>Writes the summary and the RTI draft from stored values</td><td>Templates; AI may reword</td><td class="next">Next</td></tr>
+<tr><td><b>Document agent</b></td><td>Reads tender PDFs and pulls out specifications, with page numbers</td><td>AI, checked by a person</td><td class="later">Planned</td></tr>
+</tbody></table>
+<div class="keep">
+<h3>Safeguards for the AI parts</h3>
+<ul>
+<li>The AI sees only the stored facts for one tender, with personal names already removed.</li>
+<li>Every number in its text must match a stored value. If one does not, the template text is shown.</li>
+<li>The site works fully with AI switched off.</li>
+<li>A person reviews every RTI draft. Nothing is sent automatically.</li>
+</ul>
+</div>
+
+<h2><span>14</span>Database Entities</h2>
+<table>
+<thead><tr><th style="width:20%">Entity</th><th>What it holds</th><th style="width:25%">Linked to</th><th class="num" style="width:12%">Rows today</th></tr></thead>
+<tbody>
+<tr><td><b>Tenders</b></td><td>Title, buyer, dates, estimate, bidder count, award and the raw values behind each</td><td>Vendor (winner)</td><td class="num">46,608</td></tr>
+<tr><td><b>Awards</b></td><td>Amount, vendor and whether the winner is certain</td><td>Tender, vendor</td><td class="num">8,338</td></tr>
+<tr><td><b>Bids</b></td><td>Bid number, vendor and result of each bid</td><td>Tender, vendor</td><td class="num">25,975</td></tr>
+<tr><td><b>Vendors</b></td><td>Organisation name, or a neutral label for an individual</td><td>Awards, bids</td><td class="num">11,506</td></tr>
+<tr><td><b>Vendor spellings</b></td><td>Every way an organisation&rsquo;s name was written</td><td>Vendor</td><td class="num">3,777</td></tr>
+<tr><td><b>Vendor matches</b></td><td>Similar names, the score, and whether they were merged</td><td>Listed by name</td><td class="num">1,090</td></tr>
+<tr><td><b>Source records</b></td><td>The file each tender came from, and the line where there is one</td><td>Tender, source</td><td class="num">116,936</td></tr>
+<tr><td><b>Changes</b></td><td>Raw value, cleaned value, rule and reason</td><td>Tender</td><td class="num">24,859</td></tr>
+<tr><td><b>Sources</b></td><td>Link, licence, size, checksum and download time</td><td>Source records</td><td class="num">4</td></tr>
+<tr><td><b>Price samples</b></td><td>GeM item, quantity, total and unit price</td><td>Source</td><td class="num later">Planned</td></tr>
+</tbody></table>
+<p class="small">Flags are not stored as fixed answers. We store the measurement, such as &ldquo;5 days&rdquo;, and apply the limit when it is read, so changing a limit does not need a new import.</p>
+
+<h2><span>15</span>Basic User Flow</h2>
+<svg viewBox="0 0 680 236" role="img" aria-label="Flow from search to tender page, three possible check results, then receipt, source record and export">
+<defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1e8e3e"/></marker></defs>
+<g fill="#fff" stroke="#0f1429"><rect x="1" y="96" width="92" height="42" rx="4"/><rect x="121" y="96" width="102" height="42" rx="4"/></g>
+<rect x="263" y="14" width="150" height="48" rx="4" fill="#fdf5df" stroke="#8a6508"/><rect x="263" y="93" width="150" height="48" rx="4" fill="#e9f5ec" stroke="#1e8e3e"/><rect x="263" y="172" width="150" height="48" rx="4" fill="#f3f4f7" stroke="#555c70"/>
+<g fill="#fff" stroke="#0f1429"><rect x="451" y="17" width="100" height="42" rx="4"/><rect x="579" y="17" width="100" height="42" rx="4"/></g><rect x="515" y="96" width="100" height="42" rx="4" fill="#0f1429"/>
+<g stroke="#1e8e3e" stroke-width="1.6" fill="none" marker-end="url(#b)"><path d="M94 117H119"/><path d="M224 117H261"/><path d="M243 117V38H261"/><path d="M243 117V196H261"/><path d="M414 38H449"/><path d="M552 38H577"/><path d="M629 60V78H565V94"/><path d="M414 117H513"/><path d="M414 196H565V140"/></g>
+<g font-size="12.5" font-weight="700" text-anchor="middle"><text x="47" y="121">Search</text><text x="172" y="121">Tender page</text><text x="338" y="35">Flag triggered</text><text x="338" y="114">No flags triggered</text><text x="338" y="193">Not enough data</text><text x="501" y="42">Receipt</text><text x="629" y="42">Source record</text><text x="565" y="121" style="fill:#fff">Export brief</text></g>
+<g font-size="11" text-anchor="middle"><text x="338" y="51">Shows how common it is</text><text x="338" y="130">Not a promise it is clean</text><text x="338" y="209">Says what is missing</text></g>
+</svg>
+<ol>
+<li>The user searches or filters, then opens a tender.</li>
+<li>The page shows the summary, the timeline and the result of every check.</li>
+<li>For a flag, the user opens the receipt and then the source record.</li>
+<li>The user exports a cited brief or an RTI draft, reviews it and decides what to do.</li>
+</ol>
+
+<h2><span>16</span>Example Use Case</h2>
+<p>This is a real record from our database: Assam tender <b>2022_DoWR_24682_3</b>, for urgent repair of flood damage by the Brahmaputra between Liting Gaon and Rohmoria Gaon.</p>
+<table>
+<thead><tr><th style="width:23%">Receipt</th><th>Short bidding window</th><th style="width:37%">Single bid</th></tr></thead>
+<tbody>
+<tr><td><b>Formula</b></td><td>Submission end &minus; submission start, in full days</td><td>Number of different bids in the bidder table</td></tr>
+<tr><td><b>Values</b></td><td>7 Apr 2022, 10:00 AM to 12 Apr 2022, 2:00 PM</td><td>One bid number listed</td></tr>
+<tr><td><b>Result and limit</b></td><td><b>5 days</b>; flagged if under 15</td><td><b>1 bidder</b>; flagged if exactly 1</td></tr>
+<tr><td><b>How common</b></td><td>62% of Assam tenders checked</td><td>11% of Assam tenders checked</td></tr>
+<tr><td><b>Source file</b></td><td colspan="2"><code>final_2022_DoWR_24682_3.csv</code>, in CivicDataLab&rsquo;s Assam raw data</td></tr>
+</tbody></table>
+<ul>
+<li><b>Award:</b> &#8377;6.75 crore, about 10% below the estimate of &#8377;7.50 crore. The winner is shown only as an individual contractor.</li>
+<li><b>The repair mattered:</b> the published cleaned file says this tender had 5 bidders. The raw file shows 1. Without the repair, this flag would have been missed.</li>
+<li><b>The context matters too:</b> this was urgent flood work, which may explain the short window. That is why a flag is a reason to ask, not proof.</li>
+<li><b>Next step for the user:</b> an RTI request for the note approving the 5-day window and the bid evaluation report.</li>
+</ul>
+
+<h2><span>17</span>Unique Selling Points</h2>
+<ul>
+<li><b>A receipt for every flag.</b> Formula, limit, values and source record, never a hidden score.</li>
+<li><b>It repairs the data and shows the repair.</b> We found and corrected errors in a public file that others may already be using.</li>
+<li><b>It says &ldquo;we don&rsquo;t know&rdquo;.</b> A check with too little data gives the reason instead of a guess.</li>
+<li><b>It shows how common a flag is.</b> 62% of Assam tenders have a short window, so that flag alone says little. Users see this.</li>
+<li><b>It protects people.</b> Individual contractors are not named.</li>
+<li><b>It ends in action.</b> The result is a cited brief or RTI draft, not just a chart.</li>
+</ul>
+
+<h2><span>18</span>Future Scope</h2>
+<ul>
+<li><b>More states:</b> each new state mainly needs its own import step. The checks and pages stay the same.</li>
+<li><b>Fresh data:</b> scheduled updates wherever a portal offers open data or gives permission.</li>
+<li><b>More price data:</b> wider GeM coverage, grouped by item, quantity, region and year.</li>
+<li><b>Payment data:</b> links to spending records, so cost overruns can be checked.</li>
+<li><b>Community review:</b> users can report a wrong match or add context, with changes logged.</li>
+<li><b>Open API:</b> newsrooms and researchers can build on the cleaned data.</li>
+</ul>
+
+<h2><span>19</span>Monetization Options</h2>
+<p>Search, flags and receipts stay free for the public. These options could cover the running costs. None has been tested with customers yet.</p>
+<table>
+<thead><tr><th style="width:27%">Option</th><th style="width:29%">Who pays</th><th>What they get</th></tr></thead>
+<tbody>
+<tr><td><b>Grants and CSR</b></td><td>Foundations, civic-tech funds</td><td>A free public service and open data. The best fit for the first year</td></tr>
+<tr><td><b>Research plan</b></td><td>Newsrooms, NGOs, universities</td><td>Alerts, saved searches, bulk export and team notes</td></tr>
+<tr><td><b>Bidder plan</b></td><td>Small businesses</td><td>Price ranges, buyer history and new tender alerts</td></tr>
+<tr><td><b>Audit setup</b></td><td>Government departments, audit firms</td><td>A private installation on their own data, with training and support</td></tr>
+<tr><td><b>API access</b></td><td>Companies with heavy use</td><td>Higher limits and support</td></tr>
+</tbody></table>
+<p><b>What we will not sell:</b> no one can pay to remove, hide or soften a flag. Customers pay for tools and support, because the Assam data must stay open under its licence.</p>
+
+<h2><span>20</span>Conclusion</h2>
+<p>India already publishes its tender records. What is missing is a way for ordinary people to read them and trust what they read. Paardarshi closes that gap with repaired data, open rules and a receipt for every flag. The hardest part, turning messy files into data that can be checked, is built and tested on 46,608 real tenders. Next, we put it in front of citizens.</p>
+
+<div class="keep" style="margin-top:16px;border-top:1px solid var(--line);padding-top:8px">
+<p class="small"><b>Data sources and licences.</b> Himachal Pradesh OCDS, <a href="https://data.open-contracting.org/en/publication/77">OCP Data Registry 77</a> (CC BY 4.0). Assam OCDS, <a href="https://data.open-contracting.org/en/publication/131">OCP Data Registry 131</a> (Government Open Data License, India). Assam raw and processed tenders, <a href="https://github.com/CivicDataLab/assam-tenders-data">CivicDataLab</a> (Open Database License). Check definitions: <a href="https://cardinal.readthedocs.io/">OCDS Cardinal</a>. The GDP share and the 80-page figure come from the GW-1 problem statement. All tender figures come from our database as of 28 December 2026.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "himachal_ocds": {
+    "title": "Himachal Pradesh procurement (OCDS), CivicDataLab via OCP Data Registry 77",
+    "page": "https://data.open-contracting.org/en/publication/77",
+    "url": "https://data.open-contracting.org/en/publication/77/download?name=full.jsonl.gz",
+    "path": "himachal_ocds/full.jsonl.gz",
+    "licence": "CC BY 4.0",
+    "origin": "Tenders: hptenders.gov.in. Awards: Central Public Procurement Portal (CPPP), as stated by the publisher."
+  },
+  "assam_ocds": {
+    "title": "Assam State Government Finance Department (OCDS), OCP Data Registry 131",
+    "page": "https://data.open-contracting.org/en/publication/131",
+    "url": "https://data.open-contracting.org/en/publication/131/download?name=full.jsonl.gz",
+    "path": "assam_ocds/full.jsonl.gz",
+    "licence": "Government Open Data License - India",
+    "origin": "data.gov.in catalogue 'assam-public-procurement-data', from assamtenders.gov.in."
+  },
+  "assam_processed": {
+    "title": "Assam tenders 2016-2022, processed CSV v2, CivicDataLab",
+    "page": "https://github.com/CivicDataLab/assam-tenders-data",
+    "url": "https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/1e12e516748130c15398b2501fb092bfa7413941/data/ProcessedData/ocds-mapped-data/v2/ocds_mapped_data_fiscal_year_2016_2022_v2.csv",
+    "path": "assam_processed/ocds_mapped_data_fiscal_year_2016_2022_v2.csv",
+    "size": 19176159,
+    "git_blob_sha1": "3b9c4614c2fc14c662a85acc2fff5aab2ba0bcd2",
+    "licence": "Open Database License (ODbL)",
+    "origin": "assamtenders.gov.in, scraped and transformed by CivicDataLab."
+  },
+  "assam_raw": {
+    "title": "Assam tenders 2016-2022, raw scraped files, CivicDataLab",
+    "page": "https://github.com/CivicDataLab/assam-tenders-data",
+    "url": "https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/1e12e516748130c15398b2501fb092bfa7413941/data/RawData/raw_data_fy_2016_2022.zip",
+    "path": "assam_raw/raw_data_fy_2016_2022.zip",
+    "size": 72245382,
+    "git_blob_sha1": "1d4838be1b7d97a7c6ada1e1b6939ada04c62e99",
+    "licence": "Open Database License (ODbL)",
+    "origin": "assamtenders.gov.in, scraped by CivicDataLab."
+  }
+}

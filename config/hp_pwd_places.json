@@ -1,0 +1,9 @@
+{
+  "note": "Places that have a Himachal PWD office in the source file. 'district' places are used only when no more specific place is named.",
+  "specific": ["Salooni", "Rajgarh", "Paonta Sahib", "Shillai", "Dehra", "Barsar", "Jawali", "Baijnath", "Fatehpur", "Sangrah", "Kalpa",
+    "Ghumarwin", "Joginder Nagar", "Jubbal", "Kasauli", "Tanda", "Dharampur", "Kumarsain", "Palampur", "Bangana", "Theog", "Jaisinghpur",
+    "Sunder Nagar", "Chopal", "Dalhousie", "Tauni Devi", "Tissa", "Karsog", "Nalagarh", "Bharwain", "Arki", "Rampur", "Killar", "Gohar",
+    "Karchham", "Pandoh", "Bharmour", "Dhami", "Rohru", "Sarkaghat", "Bhoranj", "Dharamshala", "Nahan"],
+  "district": ["Shimla", "Mandi", "Kangra", "Solan", "Chamba", "Kullu", "Una", "Hamirpur", "Bilaspur"],
+  "aliases": {"Baijh": "Baijnath", "Bhabanagar": "Karchham", "Dharamsha": "Dharamshala"}
+}

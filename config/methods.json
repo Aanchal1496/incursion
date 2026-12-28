@@ -1,0 +1,12 @@
+{
+  "note": "How each source's procurement method is read. 'competitive' decides whether the single-bid check applies.",
+  "competitive": ["open", "selective"],
+  "himachal_ocds": {
+    "map": {"limited": "open", "open": "open"},
+    "assumption": "The source says 'limited' on 3,788 of 3,791 tenders. CivicDataLab's notes for its Assam data say 'Open' was converted to 'limited', and these tenders had public bidding periods on hptenders.gov.in, so 'limited' is read as open. This is our assumption."
+  },
+  "assam": {
+    "map": {"open": "open", "open tender": "open", "global tenders": "open", "open limited": "selective", "limited": "limited", "single": "direct", "auction": "auction", "swiss challenge": "open"},
+    "assumption": null
+  }
+}
