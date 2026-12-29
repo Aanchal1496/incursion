@@ -27,6 +27,17 @@ def test_counts():
     assert sum(get("data-quality")["records"].values()) == 116936
 
 
+def test_overview_series_follow_screening_and_explorer():
+    for filters in ({}, {"days": 5, "share": 95, "mapped": False}):
+        data = get("overview", **filters)
+        assert sum(data["years"].values()) == data["total"]
+        assert sum(data["flagged_years"].values()) == data["flagged"]
+        year = max(data["years"], key=data["years"].get)
+        assert data["flagged_years"].get(year, 0) == get(
+            "tenders", flag="any", fiscal_year=year, size=1, **filters
+        )["total"]
+
+
 def test_search_and_boundaries():
     assert get("tenders",q="2022_DoWR_24682_3", flag=0)["total"] == 1
     assert get("tenders",q="2022_DoWR_24682_3", days=5, flag=0)["total"] == 0

@@ -8,13 +8,13 @@ Record the local app at normal zoom. Keep the default screening settings. Open t
 
 ## 0:20–0:55 · [Search](http://127.0.0.1:3000/?view=tenders) and [source repair](http://127.0.0.1:3000/?view=tender&id=AS-2022_DoWR_24682_3)
 
-Type 2022_DoWR_24682_3, open the result and scroll to Source evidence. Show raw and normalised fields.
+Type 2022_DoWR_24682_3, open the result and select **Source evidence** below the timeline. Show raw and normalised fields.
 
 “This Assam tender covers flood damage along the Brahmaputra. The recorded award is about ₹6.75 crore. The processed spreadsheet says five bidders, but this batch had misaligned data. We matched the original tender CSV by ID and counted distinct bid numbers. There was one. You can see the repair, the original value and the exact source references, including row 30,297 of the processed file.”
 
 ## 0:55–1:35 · Receipts
 
-Show both triggered receipts. Change Days below from 15 to 5, recalculate, then return to the original settings via the tender link.
+Select **Flag receipts**. Show the short bidding window and expand **Single bid**. Open **Screening rules** at the top, change **Shorter than (days)** from 15 to 5 and choose **Recalculate**. After showing the change, use **Custom rules** and **Reset defaults**.
 
 “Bidding opened on April 7 at ten in the morning and closed on April 12 at two in the afternoon. That’s five completed days. Five is below our 15-day threshold. This indicator is common in Assam, triggering on 62.2 percent of the tenders we could evaluate. A shorter window may reflect urgency. Now set the threshold to five. Exactly five is no longer below it. The single-bid result stays because the record still shows one bidder in an open procedure. Risk indicators are not proof of corruption.”
 

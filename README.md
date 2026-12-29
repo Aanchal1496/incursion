@@ -10,9 +10,20 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 [Project details](docs/project-details.md) · [Recording script](docs/demo-script.md) · [Video transcript](docs/demo-transcript.txt) · [Captions](docs/Paardarshi.srt) · [Unstop details](docs/unstop.md) · [Deployment](docs/deployment.md) · [GeM limitations](PHASE_3_REPORT.md)
 
-![Paardarshi overview with the state and financial year breakdown](docs/screens/overview.jpg)
+![Paardarshi showing annual tender volume, flagged tenders and Assam indicator rates](docs/screens/overview.jpg)
+
+## Explore the records
+
+- The chart starts with the eight most recent financial years in the snapshot. Choose **All years** for earlier records. Use **View data table** to open the records behind a count.
+- Choose a state in **Risk indicators**, then select a rate to explore the related tenders. Vendor concentration uses buyer-years as its denominator. **Data quality** shows the evaluated and missing counts.
+- Press `/` to search on desktop, or use the search icon on a phone. **More filters** includes source, buyer and vendor. **Back to explorer** keeps the search and page of a tender opened from results.
+- Open **Screening rules** to change thresholds. Copy the URL to retain those choices. Use **Custom rules** and **Reset defaults** to restore the standard checks.
+
+![A tender search with flags and evaluation coverage shown separately](docs/screens/explorer.jpg)
 
 Open [the Assam flood repair tender](http://127.0.0.1:3000/?view=tender&id=AS-2022_DoWR_24682_3) after startup. Download brief saves standalone HTML including current settings. Printable view supports Print → Save as PDF. Prepare RTI draft creates editable text. Save edits before navigating away. Enter any applicant details privately after download.
+
+![The five-day bidding window, its formula and the raw and normalised fields](docs/screens/receipt.jpg)
 
 ![The Assam co-bidding graph and matching list](docs/screens/network.jpg)
 

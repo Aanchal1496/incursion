@@ -190,10 +190,12 @@ def search(q: str = Query("", max_length=200), state: str = "", source: str = ""
 @app.get("/api/overview")
 def overview(options=Depends(settings)):
     result = ranked(options)
+    flagged_years = Counter(r["fiscal_year"] for r in result if r["fiscal_year"] and r["flags"])
     return dict(total=len(result), flagged=sum(bool(r["flags"]) for r in result),
                 amount=sum(r["inr"] or 0 for r in result), recorded=sum(bool(r["inr"]) for r in result),
                 vendors=len(snapshot()[1]), buyers=len(buyers()), states=Counter(r["state"] for r in result),
                 years=Counter(r["fiscal_year"] for r in result if r["fiscal_year"]),
+                flagged_years=flagged_years,
                 rates=evaluate(*options)[2], recent=result[:5])
 
 
