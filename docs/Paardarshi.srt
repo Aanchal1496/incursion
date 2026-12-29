@@ -1,0 +1,279 @@
+1
+00:00:00,000 --> 00:00:03,676
+A flood repair contract worth nearly seven crore rupees.
+
+2
+00:00:03,676 --> 00:00:04,713
+One bidder.
+
+3
+00:00:04,713 --> 00:00:06,353
+Five days to apply.
+
+4
+00:00:06,353 --> 00:00:09,501
+How would you check those numbers for yourself?
+
+5
+00:00:09,563 --> 00:00:11,145
+Welcome to Paardarshi.
+
+6
+00:00:11,145 --> 00:00:18,025
+We bring together 46,608 public tenders from Assam and Himachal Pradesh.
+
+7
+00:00:18,025 --> 00:00:20,467
+Every flag comes with a receipt.
+
+8
+00:00:20,563 --> 00:00:25,039
+We start with nested open contracting records and raw tender files.
+
+9
+00:00:25,039 --> 00:00:31,090
+The same purchase can appear in several sources, so we link records by tender reference.
+
+10
+00:00:31,188 --> 00:00:36,101
+We repair dates, compare supplier spellings, and record what changed.
+
+11
+00:00:36,101 --> 00:00:40,213
+Close matches that lack enough evidence stay separate for review.
+
+12
+00:00:40,313 --> 00:00:44,453
+In the explorer, search by item, buyer, vendor, or tender number.
+
+13
+00:00:44,453 --> 00:00:50,566
+Here we enter the reference for flood damage repairs along the Brahmaputra.
+
+14
+00:00:50,625 --> 00:00:53,176
+The recorded award is about ₹6.75 crore.
+
+15
+00:00:53,176 --> 00:01:00,055
+The timeline shows when the department published the tender and made the award.
+
+16
+00:01:00,055 --> 00:01:02,353
+Missing stages stay visible.
+
+17
+00:01:02,438 --> 00:01:05,294
+The processed spreadsheet says five bidders.
+
+18
+00:01:05,294 --> 00:01:06,870
+Here is the source row.
+
+19
+00:01:06,870 --> 00:01:11,474
+In this batch, some bid counts were copied from unrelated tenders.
+
+20
+00:01:11,563 --> 00:01:14,332
+The original file tells a different story.
+
+21
+00:01:14,332 --> 00:01:17,219
+Counting distinct bid numbers gives one bidder.
+
+22
+00:01:17,219 --> 00:01:21,976
+Because this was an open procedure, that triggers the single bid check.
+
+23
+00:01:22,063 --> 00:01:27,792
+Bidding opened at ten on April seventh and closed at two in the afternoon on April twelfth.
+
+24
+00:01:27,792 --> 00:01:32,269
+That gives five completed days, below the fifteen day threshold.
+
+25
+00:01:32,313 --> 00:01:37,442
+Short windows are common in this data, and urgent repairs can require speed.
+
+26
+00:01:37,442 --> 00:01:41,494
+Let us change the threshold to five days and recalculate.
+
+27
+00:01:41,563 --> 00:01:43,709
+Five is not less than five.
+
+28
+00:01:43,709 --> 00:01:48,092
+The window flag disappears, while the single bid flag remains.
+
+29
+00:01:48,092 --> 00:01:50,823
+The source record has not changed.
+
+30
+00:01:50,875 --> 00:01:53,048
+Now switch to Himachal Pradesh.
+
+31
+00:01:53,048 --> 00:01:58,928
+The publisher links state tender notices with awards from the Central Public Procurement Portal.
+
+32
+00:01:58,928 --> 00:02:02,507
+You can inspect the original row and field paths.
+
+33
+00:02:02,563 --> 00:02:06,152
+Most Himachal records describe the method as limited.
+
+34
+00:02:06,152 --> 00:02:10,212
+We disclose our assumption that it means open in this dataset.
+
+35
+00:02:10,212 --> 00:02:12,813
+Reviewers can switch off that mapping.
+
+36
+00:02:12,875 --> 00:02:15,985
+Here the source lacks usable submission dates.
+
+37
+00:02:15,985 --> 00:02:19,225
+The receipt explains why this check cannot run.
+
+38
+00:02:19,225 --> 00:02:23,404
+Missing information is never treated as a clean bill of health.
+
+39
+00:02:23,500 --> 00:02:27,773
+Each dot represents an award divided by its original estimate.
+
+40
+00:02:27,773 --> 00:02:33,784
+We flag ratios above the third quartile plus one and a half times the interquartile range.
+
+41
+00:02:33,875 --> 00:02:38,501
+Open the exclusions to see which tenders lack an identifiable award.
+
+42
+00:02:38,501 --> 00:02:44,389
+A comparison of total amounts cannot establish a product price or a final cost overrun.
+
+43
+00:02:44,438 --> 00:02:48,127
+This government marketplace bid lists forty six units.
+
+44
+00:02:48,127 --> 00:02:53,594
+We could not verify a uniform product, so we excluded it from unit pricing.
+
+45
+00:02:53,594 --> 00:02:56,572
+One bid cannot establish a market rate.
+
+46
+00:02:56,625 --> 00:03:02,941
+The concentration check asks whether one supplier received more than half of a buyer’s recorded award value.
+
+47
+00:03:02,941 --> 00:03:06,951
+We require at least five awards in that financial year.
+
+48
+00:03:07,000 --> 00:03:12,256
+In this Assam tender, two out of three bids were rejected before price comparison.
+
+49
+00:03:12,256 --> 00:03:15,691
+You can inspect the recorded status of each bid.
+
+50
+00:03:15,750 --> 00:03:19,340
+Five separate amendment entries also triggered a check.
+
+51
+00:03:19,340 --> 00:03:26,392
+The receipt identifies the original spreadsheet rows, so a reviewer can verify that count independently.
+
+52
+00:03:26,438 --> 00:03:31,677
+A supplier profile shows recorded awards and its share of a buyer’s annual spending.
+
+53
+00:03:31,677 --> 00:03:35,412
+Each relationship links back to the underlying purchases.
+
+54
+00:03:35,500 --> 00:03:39,330
+The network connects suppliers who bid on the same tenders.
+
+55
+00:03:39,330 --> 00:03:41,596
+Each pair counts once per tender.
+
+56
+00:03:41,596 --> 00:03:45,757
+Repeated participation alone is not evidence of collusion.
+
+57
+00:03:45,813 --> 00:03:47,196
+Select this pair.
+
+58
+00:03:47,196 --> 00:03:50,629
+They appeared together on forty seven tender records.
+
+59
+00:03:50,629 --> 00:03:54,628
+Open one to check both supplier codes against the bid list.
+
+60
+00:03:54,688 --> 00:03:58,354
+Here are the two codes alongside the recorded bid statuses.
+
+61
+00:03:58,354 --> 00:04:03,481
+The graph offers a way to investigate a pattern without making accusations.
+
+62
+00:04:03,563 --> 00:04:08,519
+Back at the flood repair tender, we can download a standalone evidence brief.
+
+63
+00:04:08,519 --> 00:04:12,331
+The printable view also lets us save a PDF.
+
+64
+00:04:12,375 --> 00:04:20,111
+The brief preserves the tender number, contracting identifier, calculations, thresholds and source references.
+
+65
+00:04:20,111 --> 00:04:23,913
+It also records which checks had insufficient evidence.
+
+66
+00:04:24,000 --> 00:04:30,186
+The editable right to information draft asks for the approved schedule and bid evaluation records.
+
+67
+00:04:30,186 --> 00:04:34,973
+Review it, save it locally, and add applicant details privately.
+
+68
+00:04:34,973 --> 00:04:36,871
+Nothing is submitted.
+
+69
+00:04:36,938 --> 00:04:39,917
+Risk indicators are not proof of corruption.
+
+70
+00:04:39,917 --> 00:04:46,507
+With Paardarshi, a surprising number becomes a question anyone can check against the original record.

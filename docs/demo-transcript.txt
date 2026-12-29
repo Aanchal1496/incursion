@@ -1,0 +1,55 @@
+00:00   A flood repair contract worth nearly seven crore rupees. One bidder. Five days to apply. How would you check those numbers for yourself?
+
+00:09   Welcome to Paardarshi. We bring together forty six thousand, six hundred and eight public tenders from Assam and Himachal Pradesh. Every flag comes with a receipt.
+
+00:20   We start with nested open contracting records and raw tender files. The same purchase can appear in several sources, so we link records by tender reference.
+
+00:31   We repair dates, compare supplier spellings, and record what changed. Close matches that lack enough evidence stay separate for review.
+
+00:40   In the explorer, search by item, buyer, vendor, or tender number. Here we enter the reference for flood damage repairs along the Brahmaputra.
+
+00:50   The recorded award is about six crore, seventy five lakh rupees. The timeline shows when the department published the tender and made the award. Missing stages stay visible.
+
+01:02   The processed spreadsheet says five bidders. Here is the source row. In this batch, some bid counts were copied from unrelated tenders.
+
+01:11   The original file tells a different story. Counting distinct bid numbers gives one bidder. Because this was an open procedure, that triggers the single bid check.
+
+01:22   Bidding opened at ten on April seventh and closed at two in the afternoon on April twelfth. That gives five completed days, below the fifteen day threshold.
+
+01:32   Short windows are common in this data, and urgent repairs can require speed. Let us change the threshold to five days and recalculate.
+
+01:41   Five is not less than five. The window flag disappears, while the single bid flag remains. The source record has not changed.
+
+01:50   Now switch to Himachal Pradesh. The publisher links state tender notices with awards from the Central Public Procurement Portal. You can inspect the original row and field paths.
+
+02:02   Most Himachal records describe the method as limited. We disclose our assumption that it means open in this dataset. Reviewers can switch off that mapping.
+
+02:12   Here the source lacks usable submission dates. The receipt explains why this check cannot run. Missing information is never treated as a clean bill of health.
+
+02:23   Each dot represents an award divided by its original estimate. We flag ratios above the third quartile plus one and a half times the interquartile range.
+
+02:33   Open the exclusions to see which tenders lack an identifiable award. A comparison of total amounts cannot establish a product price or a final cost overrun.
+
+02:44   This government marketplace bid lists forty six units. We could not verify a uniform product, so we excluded it from unit pricing. One bid cannot establish a market rate.
+
+02:56   The concentration check asks whether one supplier received more than half of a buyer’s recorded award value. We require at least five awards in that financial year.
+
+03:07   In this Assam tender, two out of three bids were rejected before price comparison. You can inspect the recorded status of each bid.
+
+03:15   Five separate amendment entries also triggered a check. The receipt identifies the original spreadsheet rows, so a reviewer can verify that count independently.
+
+03:26   A supplier profile shows recorded awards and its share of a buyer’s annual spending. Each relationship links back to the underlying purchases.
+
+03:35   The network connects suppliers who bid on the same tenders. Each pair counts once per tender. Repeated participation alone is not evidence of collusion.
+
+03:45   Select this pair. They appeared together on forty seven tender records. Open one to check both supplier codes against the bid list.
+
+03:54   Here are the two codes alongside the recorded bid statuses. The graph offers a way to investigate a pattern without making accusations.
+
+04:03   Back at the flood repair tender, we can download a standalone evidence brief. The printable view also lets us save a PDF.
+
+04:12   The brief preserves the tender number, contracting identifier, calculations, thresholds and source references. It also records which checks had insufficient evidence.
+
+04:24   The editable right to information draft asks for the approved schedule and bid evaluation records. Review it, save it locally, and add applicant details privately. Nothing is submitted.
+
+04:36   Risk indicators are not proof of corruption. With Paardarshi, a surprising number becomes a question anyone can check against the original record.

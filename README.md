@@ -6,9 +6,9 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 > Red flags are reasons to look closer. **They are not proof of corruption.** A tender with no flags is shown as "No defined risk indicators triggered", which does not mean it is clean.
 
-**Phase 4 · local demo** — Search 46,608 tenders, open six screening receipts, inspect buyer and vendor histories, trace shared bids and export a cited brief or an editable RTI draft. The app does not file requests. No public deployment has been created.
+**Round 2 · local demo** — Search 46,608 tenders, open six screening receipts, inspect buyer and vendor histories, trace shared bids and export a cited brief or an editable RTI draft. The app does not file requests. No public deployment has been created.
 
-[Project details](docs/project-details.md) · [Four-minute demo](docs/demo-script.md) · [Deployment](docs/deployment.md) · [GeM limitations](PHASE_3_REPORT.md)
+[Project details](docs/project-details.md) · [Recording script](docs/demo-script.md) · [Video transcript](docs/demo-transcript.txt) · [Captions](docs/Paardarshi.srt) · [Unstop details](docs/unstop.md) · [Deployment](docs/deployment.md) · [GeM limitations](PHASE_3_REPORT.md)
 
 ![Paardarshi overview with the state and financial year breakdown](docs/screens/overview.jpg)
 
