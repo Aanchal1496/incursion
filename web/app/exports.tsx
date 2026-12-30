@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { Save } from './case-file'
 import { Download, FileText, Printer } from 'lucide-react'
 import { Button } from '../components/ui/button'
 
@@ -81,6 +82,7 @@ export function Exports({ id, p }: { id: string; p: URLSearchParams }) {
             <Download />
             Save draft as text
           </Button>
+          {text.trim() && <Save title={'RTI draft · '+id} text={text} />}
         </div>
       )}
     </section>

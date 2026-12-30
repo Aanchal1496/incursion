@@ -12,6 +12,17 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 ![Paardarshi showing annual tender volume, flagged tenders and Assam indicator rates](docs/screens/overview.jpg)
 
+## Investigation tools
+
+- **Ask Paardarshi** on Overview or Tender explorer translates short English requests into visible filters. Try `Assam road tenders above ₹5 crore with one bidder`. The amount applies to recorded INR awards. Use `buyer "health"` or `vendor "construction"` for name filters. Check the preview before running. Remaining words match as one phrase.
+- **Purchase order prices** shows 18 selected [Indian Railway Board RS(WTA) orders](https://rb.indianrailways.gov.in/show-directorate/preview/3448) from 2023–26. To recheck numeric fields against the live table with Node 24, run `node web/verify-orders.mjs`. The static extract in `web/app/orders.ts` records the order identifier, date, item, quantity, supplier, unit rate and independent total. Supplier labels are shortened. INR orders marked GST extra include 18% in the arithmetic check. USD rows use nominal amounts, with tax treatment unspecified. Check order WT202469100021 against the original before use. The app excludes it because its total does not reconcile on this basis. These single-buyer histories are separate from imported quote benchmarks.
+- **Price comparisons** accepts up to 250 tab-separated public quotes. Download the header template, fill one row per distinct tender and paste the cells. Use numeric INR L1 totals, positive quantities, four-digit years and public HTTP(S) URLs. Verify equivalent specifications, tax, delivery, buyer names and units yourself. The API computes each unit price with at least five other comparable quotes including another buyer. Item, specification, unit, region, tax and year must match and quantities must be within a factor of two. The upper fence is Q3 + 1.5 × (Q3 − Q1). This compares submitted quotes, not payments. The server processes pasted data without writing it to SQLite. The bundled GeM sample cannot establish a benchmark.
+- **Co-bidding network** groups a selected Assam pair's shared tenders by buyer and shows recorded winners in award-date order. Undated records come last. Select a block to inspect the source tender. Recurrence alone cannot establish collusion.
+- **Case & PDFs** reads text locally with PDF.js (20 MB, first 150 pages, first 150 matching passages). Check keyword matches against the original PDF. Scans need separate OCR. **Ask this PDF** ranks the first 500 overlapping page-bounded passages using [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) via Transformers.js in a browser worker. It returns up to four exact excerpts per question or one per topic above a 0.25 cosine similarity cutoff. A matching nearby amount, date or quantity adds 0.5 to ranking for supported questions. The displayed similarity is unadjusted. Try the [NIPHM GeM tender](https://niphm.gov.in/Tenders/Gem-Chemicals-bid.pdf) and ask “What is the minimum annual turnover required of the bidder?” Check the table on page 1 against the exemption clauses. This is retrieval, not generated advice. Saved matches include the question or topic and filename. Avoid sensitive information. To enable offline AI, run the model preparation command below with internet access before starting Next.js. It verifies the pinned assets and copies local WASM files. No API key is needed. Without these assets keyword extraction remains available.
+- **Add to case** collects tender calculations, price comparisons, shared tenders, PDF excerpts and editable RTI drafts in session storage. Download the combined text file before closing the tab. Follow-up notes are included only when downloaded. Avoid personal data in saved drafts. Nothing is filed automatically.
+
+Run `node --test web/analysis.test.mjs` with Node 24+ for question and excerpt checks. Run `python -m pytest -q` in the activated virtual environment after importing data to include snapshot tests.
+
 ## Explore the records
 
 - On desktop, hover over a sidebar icon to see its destinations or click to keep the menu open. The arrow keys move between options and Escape closes the menu. Use **Expand sidebar** for the full list. On phones, open the menu at the top left.
@@ -64,6 +75,7 @@ Install and build once after setup, repeating the build after frontend changes.
 
 ```powershell
 npm --prefix web ci
+npm --prefix web run prepare-model
 npm --prefix web run build
 ```
 

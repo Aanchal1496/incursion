@@ -91,6 +91,7 @@ const fields = {
   source: 'Source',
   buyer: 'Buyer',
   vendor: 'Vendor',
+  above: 'Award above ₹',
 }
 const flagLabels = { any: 'Any flag', none: 'No flags · evaluated', missing: 'Incomplete checks' }
 const pretty = (s: string) =>
@@ -99,7 +100,7 @@ const pretty = (s: string) =>
     .replace('ocds', 'OCDS')
     .replace(/^./, (c) => c.toUpperCase())
 function Filters({ p, f }: { p: URLSearchParams; f: Row }) {
-  const advanced = ['source', 'vendor', 'buyer']
+  const advanced = ['source', 'vendor', 'buyer', 'above']
   const [more, toggle] = useState(advanced.some((k) => p.has(k)))
   const submit = useQueryForm()
   const applied = ['q', ...Object.keys(fields)].filter((k) => p.get(k))
@@ -131,7 +132,9 @@ function Filters({ p, f }: { p: URLSearchParams; f: Row }) {
         {Object.entries(fields).map(([k, label]) => (
           <label key={k} hidden={advanced.includes(k) && !more}>
             <span className="sr-only">{label}</span>
-            {k === 'buyer' || k === 'vendor' ? (
+            {k === 'above' ? (
+              <input name="above" type="number" min="0" max="1000000000000000" placeholder={label} defaultValue={p.get(k) || ''} />
+            ) : k === 'buyer' || k === 'vendor' ? (
               <input placeholder={label + ' name'} name={k} defaultValue={p.get(k) || ''} />
             ) : (
               <select name={k} defaultValue={p.get(k) || ''}>

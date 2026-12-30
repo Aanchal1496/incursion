@@ -1,9 +1,11 @@
 'use client'
 import { useState } from 'react'
 import { Internal, useQueryForm } from './shared'
+import {Save} from './case-file'
 import { Button } from '../components/ui/button'
 
-type Edge = { a: string; b: string; left: string; right: string; ids: string[] }
+type Buyer = {name:string|null; records:{id:string;date:string|null;winner:string|null;category:string|null}[]}
+type Edge = { buyers:Buyer[]; a: string; b: string; left: string; right: string; ids: string[] }
 type Props = { data: { links: Edge[]; total: number }; p: URLSearchParams; years: string[] }
 export function CoBids({ data, p, years }: Props) {
   const [selected, choose] = useState(0)
@@ -149,6 +151,28 @@ export function CoBids({ data, p, years }: Props) {
             <Internal href={url({ q: active.b, page: '1' })}>
               {active.right} ({active.b})
             </Internal>
+          </div>
+          <div className="invest">
+            <h2>Who bought from this pair?</h2>
+            <p>Each block represents one shared tender, ordered by award date with undated records last. A and B indicate the recorded winner. Other winners and missing outcomes are shown separately.</p>
+            {active.buyers.map((buyer,i)=>{
+              const outcome=(id:string|null)=>!id?'Unknown':id===active.a?'A':id===active.b?'B':'Other'
+              const wins=buyer.records.map(r=>outcome(r.winner))
+              const title=buyer.name || 'Buyer unavailable'
+              const text=['A · '+active.left+' ('+active.a+')','B · '+active.right+' ('+active.b+')',
+                ...buyer.records.map(r=>[r.id,r.date || 'Undated',r.category,'Winner '+outcome(r.winner)].join(' · '))].join('\n')
+              return <article key={i}>
+                <strong>{title} · {wins.length} shared</strong>
+                <p>A · {active.left} ({wins.filter(w=>w==='A').length} wins) &nbsp; B · {active.right} ({wins.filter(w=>w==='B').length} wins)</p>
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {buyer.records.map((r,j)=><Internal className={'outcome win'+wins[j]} key={r.id}
+                    title={[r.id,r.date || 'Undated',r.category].join(' · ')}
+                    aria-label={r.id+' winner '+wins[j]}
+                    href={'?view=tender&pair=1&id='+encodeURIComponent(r.id)}>{wins[j]}</Internal>)}
+                </div>
+                <Save title={'Shared bids · '+title} text={text} href={url({q:active.a,page:'1'})}/>
+              </article>
+            })}
           </div>
           <div className="flex flex-wrap gap-4 mt-4">
             {active.ids.map((id) => (

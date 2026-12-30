@@ -35,6 +35,7 @@ const icons = [
   Building2,
   GitCompareArrows,
   Network,
+  Files,
 ]
 const captions = [
   'Public tenders from Assam and Himachal Pradesh',
@@ -47,7 +48,7 @@ const captions = [
   'Find suppliers that repeatedly bid on the same tenders in Assam.',
 ]
 const groups = [
-  { name: 'Workspace', items: [0, 1] },
+  { name: 'Workspace', items: [0, 1, 8] },
   { name: 'Analysis', items: [4, 5, 7] },
   { name: 'Data', items: [2, 6] },
 ]

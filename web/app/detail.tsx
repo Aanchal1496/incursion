@@ -12,6 +12,7 @@ import {
   CalendarDays,
 } from 'lucide-react'
 import { Internal, Row, num, flagSummary, date, rate, href, Disclaimer } from './shared'
+import { TenderEvidence } from './case-file'
 import { Exports } from './exports'
 import { Glossary } from './workspace'
 const statuses: Record<string, string> = {
@@ -264,6 +265,7 @@ export function Detail({ d, p }: { d: Row; p: URLSearchParams }) {
         ))}
         <Evidence ev={d.evidence} />
       </section>
+      <TenderEvidence d={d} p={p} />
       <Exports id={d.id} p={p} />
       <section id="glossary">
         <h2>Procurement glossary</h2>

@@ -3,6 +3,10 @@ import { Suspense, useState, useEffect, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AlertCircle } from 'lucide-react'
 import { Button } from '../components/ui/button'
+import { CaseFile } from './case-file'
+import { Ask } from './ask'
+import { OrderHistory } from './order-history'
+import { Benchmark } from './benchmark'
 import { CoBids } from './network'
 import { Breadth } from './breadth'
 import { Detail } from './detail'
@@ -49,7 +53,7 @@ function View({ query }: { query: string }) {
     let timer: number | undefined
     async function load(retry = 0) {
       try {
-        const [f, data] = await Promise.all([get('filters', signal), get(path, signal)])
+        const [f, data] = await Promise.all([get('filters', signal), v === 8 ? Promise.resolve({}) : get(path, signal)])
         if (!signal.aborted) setResult({ query, d: data, f })
       } catch (e) {
         if (signal.aborted) return
@@ -98,7 +102,9 @@ function View({ query }: { query: string }) {
         <Loading />
       ) : (
         <div className="bodyStack" key={query}>
-          {v === 7 ? (
+          {(v === 0 || v === 1) && <Ask />}
+          {v === 4 && <><OrderHistory/><Benchmark /></>}
+          {v === 8 ? <CaseFile /> : v === 7 ? (
             <CoBids p={p} years={f.fiscal_year} data={{ links: d.links, total: d.total }} />
           ) : v >= 4 ? (
             <Breadth view={paths[v]} d={d} p={p} f={f} />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import {
   BookOpen,
+  FolderSearch,
   Building2,
   ChartNoAxesCombined,
   Database,
@@ -33,6 +34,7 @@ type Section = {
 
 const sections: Section[] = [
   { page: 0, label: 'Overview', icon: LayoutDashboard },
+  { page: 8, label: 'Case & PDFs', icon: FolderSearch },
   {
     page: 1,
     label: 'Tender explorer',

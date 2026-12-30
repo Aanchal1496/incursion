@@ -13,6 +13,9 @@
 !web/*.ts
 !web/app/
 !web/app/*.tsx
+!web/app/*.ts
+!web/public/
+!web/public/semantic.mjs
 !web/app/*.css
 !web/components/
 !web/components/ui/

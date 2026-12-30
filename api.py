@@ -7,6 +7,7 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy import func, select
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from pipeline import checks as ck, db, amendments
 from statistics import quantiles, median
 
@@ -161,6 +162,7 @@ def ranked(options):
 def search(q: str = Query("", max_length=200), state: str = "", source: str = "", category: str = "",
            fiscal_year: str = "", buyer: str = "", vendor: str = "",
            flag: Literal["","0","1","2","3","4","5","any","none","missing"] = "",
+           above: int = Query(0, ge=0, le=10**15),
            sort: Literal["flags","latest","value","bids"] = "flags",
            page: int = Query(1, ge=1), size: int = Query(12, ge=1, le=100), options=Depends(settings)):
     items = snapshot()[0]
@@ -181,6 +183,8 @@ def search(q: str = Query("", max_length=200), state: str = "", source: str = ""
         result = [r for r in result if (bool(r["flags"]) if flag=="any" else
                   r["tested"] < len(NAMES) if flag=="missing" else r["tested"] and not r["flags"] if flag=="none"
                   else int(flag) in r["flags"])]
+    if above:
+        result = [r for r in result if (r["inr"] or 0) > above]
     if sort != "flags":
         key = {"latest":"published_at","value":"inr","bids":"bidders"}[sort]
         result = sorted(result, key=lambda r:(r[key] is not None, r[key]), reverse=True)
@@ -356,6 +360,37 @@ def review(q: str="", page: int=Query(1,ge=1)):
     return dict(total=len(matches),items=matches[(page-1)*20:page*20])
 
 
+class Quote(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, str_min_length=1, str_max_length=300, extra="forbid")
+    ref: str
+    buyer: str
+    item: str
+    spec: str
+    unit: str
+    region: str
+    year: int = Field(ge=1900, le=2100)
+    tax: str
+    quantity: float = Field(ge=0.000001, le=1e12)
+    l1: float = Field(ge=0.01, le=1e15)
+    url: HttpUrl
+
+
+@app.post("/api/benchmark")
+def compare_quotes(quotes: list[Quote]):
+    from pipeline.prices import assess
+    if not 1 <= len(quotes) <= 250 or len({q.ref.casefold() for q in quotes}) != len(quotes):
+        raise HTTPException(422, "Supply 1–250 unique references")
+    buyers = {q.ref: q.buyer for q in quotes}
+    results = assess([dict(q.model_dump(mode="json"), currency="INR", single_item=True) for q in quotes])
+    for row in results:
+        row["buyer"] = buyers[row["ref"]]
+        if "median" in row and all(buyers[p].casefold() == row["buyer"].casefold() for p in row["peers"]):
+            for field in ("median", "q1", "q3", "fence"):
+                row.pop(field)
+            row.update(status=ck.NO_DATA, reason="No comparable quote from another buyer")
+    return results
+
+
 @app.get("/api/prices")
 def prices(state: Literal["Assam","Himachal Pradesh"]="Assam", q: str="", category: str="", fiscal_year: str="",
            page: int=Query(1,ge=1), excluded: bool=False):
@@ -438,5 +473,16 @@ def network(q: str=Query("",max_length=120), minimum: int=Query(2,ge=2,le=10000)
         if len(ids)>=minimum:
             links.append(dict(a=a,b=b,left=labels[a],right=labels[b],ids=ids))
     links.sort(key=lambda link:-len(link["ids"]))
-    return dict(total=len(links),links=links[(page-1)*8:page*8])
+    visible = links[(page-1)*8:page*8]
+    for edge in visible:
+        groups = defaultdict(list)
+        for tid in edge["ids"]:
+            r = items[tid]
+            groups[r["buyer"]].append(dict(id=tid, date=r["awarded_at"], winner=r["winner_id"],
+                                           category=r["product_category"] or r["category"]))
+        edge["buyers"] = [
+            dict(name=name, records=sorted(records, key=lambda x: (str(x["date"] or "9999"), x["id"])))
+            for name, records in sorted(groups.items(), key=lambda g: -len(g[1]))
+        ]
+    return dict(total=len(links),links=visible)
 

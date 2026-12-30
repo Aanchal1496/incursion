@@ -31,6 +31,7 @@ export const paths = [
   'entities',
   'review',
   'network',
+  'case',
 ]
 export const titles = [
   'Procurement overview',
@@ -41,6 +42,7 @@ export const titles = [
   'Buyers & vendors',
   'Name review',
   'Co-bidding network',
+  'Investigation file',
 ]
 export const names = [
   'Short bidding window',

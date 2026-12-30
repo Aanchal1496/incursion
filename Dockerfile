@@ -17,7 +17,7 @@ RUN npm ci
 COPY web/ ./
 ARG API_ORIGIN=http://api:8000
 ENV API_ORIGIN=$API_ORIGIN
-RUN npm run build && chown -R node:node .next
+RUN npm run prepare-model && npm run build && chown -R node:node .next
 ENV NODE_ENV=production
 USER node
 CMD ["node","node_modules/next/dist/bin/next","start","-H","0.0.0.0","-p","3000"]
