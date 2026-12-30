@@ -23,6 +23,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { Button } from '../components/ui/button'
+import { Navigation } from './navigation'
 import { paths, titles, Internal, Row, Disclaimer, useQueryForm, settings } from './shared'
 
 const icons = [
@@ -230,7 +231,7 @@ function Rules({ p, f, close }: { p: URLSearchParams; f: Row; close: () => void 
 type WorkspaceProps = { v: number; p: URLSearchParams; f?: Row; children: ReactNode }
 export function Workspace({ v, p, f, children }: WorkspaceProps) {
   const [modal, setModal] = useState(''),
-    [compact, setCompact] = useState(false)
+    [compact, setCompact] = useState(true)
   const close = () => setModal(''),
     guide = () => setModal('guide')
   const search = useRef<HTMLInputElement>(null),
@@ -268,16 +269,21 @@ export function Workspace({ v, p, f, children }: WorkspaceProps) {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <aside className="rail">
-        <Sidebar v={v} guide={guide} />
-      </aside>
+      {compact ? (
+        <Navigation view={v} params={p} guide={guide} />
+      ) : (
+        <aside className="rail">
+          <Sidebar v={v} guide={guide} />
+        </aside>
+      )}
       <div className="content">
         <div className="topbar">
           <button
             className="iconButton desktopToggle"
             onClick={() => setCompact(!compact)}
-            aria-label={compact ? 'Show sidebar' : 'Hide sidebar'}
-            title="Toggle sidebar"
+            aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!compact}
+            title={compact ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             <PanelLeft />
           </button>

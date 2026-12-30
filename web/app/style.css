@@ -348,14 +348,182 @@ aside.rail {
   color: #51d3b2;
   margin-top: 2px;
 }
-.compact aside.rail {
-  display: none;
-}
 .content {
   margin-left: var(--side);
 }
+
+/* The rail stays put while the workspace and its charts scroll underneath the menus. */
+.compact {
+  --rail-edge: 8px;
+  --rail-size: 70px;
+  --rail-right: calc(var(--rail-edge) + var(--rail-size));
+}
 .compact .content {
-  margin: 0;
+  margin-left: calc(var(--rail-right) + var(--rail-edge));
+}
+.iconRail {
+  position: fixed;
+  z-index: 8;
+  inset: var(--rail-edge) auto var(--rail-edge) var(--rail-edge);
+  width: var(--rail-size);
+  padding: 18px 9px 12px;
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--navy);
+  box-shadow: var(--shadow);
+  color: #c9d4e3;
+}
+.railHome,
+.railKey {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.railHome,
+.railHome:hover {
+  width: 35px;
+  height: 35px;
+  color: white;
+  background: #14b597;
+  box-shadow: inset 0 1px 1px #ffffff33;
+}
+.railHome svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.1;
+}
+.iconRail nav {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+  margin: 19px 0 12px;
+  padding-top: 15px;
+  border-top: 1px solid #293c53;
+}
+.railKey {
+  width: 100%;
+  height: 46px;
+  color: #c9d4e3;
+}
+.railKey svg {
+  width: 20px;
+  height: 20px;
+}
+.railKey:hover,
+.railKey[aria-expanded='true'],
+.flyoutPanel a:hover,
+.flyoutPanel a:focus-visible {
+  background: #1c304a;
+  color: white;
+}
+.railKey[aria-current],
+.railKey[data-active='true'],
+.flyoutPanel a[aria-current] {
+  background: #087c6d;
+  color: white;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+.railGuide {
+  margin-top: auto;
+}
+.railTip,
+.flyoutPanel {
+  background: var(--navy);
+  color: white;
+  box-shadow: 0 10px 28px #08132935;
+}
+.railTip {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% + 17px);
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+.railHome .railTip {
+  left: calc(100% + 25px);
+}
+.railKey:focus-visible .railTip,
+.railKey:hover .railTip,
+.railHome:hover .railTip,
+.railHome:focus-visible .railTip {
+  visibility: visible;
+}
+.flyout {
+  position: fixed;
+  z-index: 2;
+  left: calc(var(--rail-right) - 9px);
+  /* The transparent part covers the gap from the trigger to the visible panel. */
+  padding-left: 17px;
+  width: 257px;
+}
+.flyoutPanel {
+  padding: 10px;
+  border-radius: 15px;
+  animation: revealFlyout 140ms ease-out;
+  max-height: inherit;
+  overflow-y: auto;
+}
+@keyframes revealFlyout {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+.flyoutPanel h2 {
+  font-size: 11px;
+  color: #93a8bf;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin: 7px 12px 8px;
+}
+.flyoutPanel a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 12px;
+  min-height: 43px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 560;
+  color: #d1dcea;
+}
+.flyoutPanel a svg {
+  width: 18px;
+  height: 18px;
+}
+.iconRail :focus-visible {
+  outline-color: #51d3b2;
+  outline-offset: 2px;
+}
+@media (max-height: 500px) {
+  .iconRail {
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-top: 12px;
+  }
+  .iconRail nav {
+    gap: 4px;
+    padding-top: 8px;
+    margin: 10px 0;
+  }
+}
+@media (max-width: 939px) {
+  .iconRail {
+    display: none;
+  }
+  .compact .content {
+    margin-left: 0;
+  }
 }
 .topbar {
   height: 66px;

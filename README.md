@@ -14,6 +14,7 @@ Built for Incursion 2027, Glass Wall track, problem statement GW-1.
 
 ## Explore the records
 
+- On desktop, hover over a sidebar icon to see its destinations or click to keep the menu open. The arrow keys move between options and Escape closes the menu. Use **Expand sidebar** for the full list. On phones, open the menu at the top left.
 - The chart starts with the eight most recent financial years in the snapshot. Choose **All years** for earlier records. Use **View data table** to open the records behind a count.
 - Choose a state in **Risk indicators**, then select a rate to explore the related tenders. Vendor concentration uses buyer-years as its denominator. **Data quality** shows the evaluated and missing counts.
 - Press `/` to search on desktop, or use the search icon on a phone. **More filters** includes source, buyer and vendor. **Back to explorer** keeps the search and page of a tender opened from results.
