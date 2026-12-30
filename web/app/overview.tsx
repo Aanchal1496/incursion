@@ -161,7 +161,7 @@ function Indicators({ d, f }: { d: Row; f: Row }) {
               {content}
             </Internal>
           ) : (
-            <div className="indicator" key={i} tabIndex={0}>
+            <div className="indicator" key={i}>
               {content}
             </div>
           )

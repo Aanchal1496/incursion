@@ -12,6 +12,7 @@ import {
   SearchX,
   X,
   ArrowDownWideNarrow,
+  Download,
 } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import { Internal, Row, num, money, names, flagSummary, href, useQueryForm } from './shared'
@@ -201,6 +202,27 @@ export function Explorer({ d, p, f }: { d: Row; p: URLSearchParams; f: Row }) {
     page = Number(p.get('page') || 1),
     pages = Math.max(1, Math.ceil(d.total / 12))
   const go = (n: number) => href(p, 1, { page: n })
+  const exportParams = new URLSearchParams()
+  for (const key of [
+    'q',
+    'state',
+    'fiscal_year',
+    'category',
+    'flag',
+    'source',
+    'buyer',
+    'vendor',
+    'above',
+    'sort',
+    'days',
+    'share',
+    'mapped',
+  ]) {
+    const value = p.get(key)
+    if (value) exportParams.set(key, value)
+  }
+  const exportQuery = exportParams.toString()
+  const exportHref = '/api/tenders/export' + (exportQuery ? '?' + exportQuery : '')
   return (
     <>
       <Filters p={p} f={f} />
@@ -212,19 +234,24 @@ export function Explorer({ d, p, f }: { d: Row; p: URLSearchParams; f: Row }) {
             </h2>
             <p>Concentration flags apply to the buyer’s financial year.</p>
           </div>
-          <label className="sort">
-            <ArrowDownWideNarrow />
-            <select
-              aria-label="Sort by"
-              value={p.get('sort') || 'flags'}
-              onChange={(e) => router.push(href(p, 1, { sort: e.target.value, page: '' }), { scroll: false })}
-            >
-              <option value="flags">Most flags</option>
-              <option value="latest">Latest</option>
-              <option value="value">Highest award</option>
-              <option value="bids">Most bidders</option>
-            </select>
-          </label>
+          <div className="inlineControls">
+            <label className="sort">
+              <ArrowDownWideNarrow />
+              <select
+                aria-label="Sort by"
+                value={p.get('sort') || 'flags'}
+                onChange={(e) => router.push(href(p, 1, { sort: e.target.value, page: '' }), { scroll: false })}
+              >
+                <option value="flags">Most flags</option>
+                <option value="latest">Latest</option>
+                <option value="value">Highest award</option>
+                <option value="bids">Most bidders</option>
+              </select>
+            </label>
+            <a className="textButton" href={exportHref} download title="Download all matching tenders as CSV">
+              <Download /> Export CSV
+            </a>
+          </div>
         </div>
         {d.items.length ? (
           <Results rows={d.items} p={p} />

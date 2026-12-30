@@ -229,10 +229,25 @@ function Rules({ p, f, close }: { p: URLSearchParams; f: Row; close: () => void 
   )
 }
 
+const SIDEBAR_KEY = 'paardarshi.sidebar'
+
+function storedCompact() {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) !== 'expanded'
+  } catch {
+    return true
+  }
+}
+
 type WorkspaceProps = { v: number; p: URLSearchParams; f?: Row; children: ReactNode }
 export function Workspace({ v, p, f, children }: WorkspaceProps) {
   const [modal, setModal] = useState(''),
-    [compact, setCompact] = useState(true)
+    [compact, setCompact] = useState(storedCompact)
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, compact ? 'compact' : 'expanded')
+    } catch {}
+  }, [compact])
   const close = () => setModal(''),
     guide = () => setModal('guide')
   const search = useRef<HTMLInputElement>(null),
@@ -316,6 +331,7 @@ export function Workspace({ v, p, f, children }: WorkspaceProps) {
                 aria-label="Search all tenders"
                 aria-keyshortcuts="/"
                 name="q"
+                defaultValue={p.get('q') || ''}
                 maxLength={200}
                 placeholder="Search tenders, buyers, vendors…"
               />

@@ -6,6 +6,7 @@ import {
   Flag,
   Check,
   Copy,
+  Link,
   BookOpen,
   Info,
   MapPin,
@@ -169,6 +170,27 @@ function CopyReference({ value }: { value: string }) {
   )
 }
 
+function CopyLink() {
+  const [message, setMessage] = useState('')
+  return (
+    <button
+      className="refCopy"
+      aria-label="Copy link to this tender"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href)
+          setMessage('Copied')
+        } catch {
+          setMessage('Copy the address bar URL')
+        }
+        setTimeout(() => setMessage(''), 2500)
+      }}
+    >
+      Copy link {message ? <span role="status">{message}</span> : <Link />}
+    </button>
+  )
+}
+
 export function Detail({ d, p }: { d: Row; p: URLSearchParams }) {
   return (
     <>
@@ -194,6 +216,7 @@ export function Detail({ d, p }: { d: Row; p: URLSearchParams }) {
             </span>
           )}
           <CopyReference value={d.tender_ref} />
+          <CopyLink />
         </div>
         <h2 className="title">{d.title || d.tender_ref}</h2>
         <p className="summary">

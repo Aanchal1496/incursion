@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from sqlalchemy import func, select
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from pipeline import checks as ck, db, amendments
@@ -158,13 +158,7 @@ def ranked(options):
                   key=lambda r: (len(r["flags"]), str(r["published_at"] or "")), reverse=True)
 
 
-@app.get("/api/tenders")
-def search(q: str = Query("", max_length=200), state: str = "", source: str = "", category: str = "",
-           fiscal_year: str = "", buyer: str = "", vendor: str = "",
-           flag: Literal["","0","1","2","3","4","5","any","none","missing"] = "",
-           above: int = Query(0, ge=0, le=10**15),
-           sort: Literal["flags","latest","value","bids"] = "flags",
-           page: int = Query(1, ge=1), size: int = Query(12, ge=1, le=100), options=Depends(settings)):
+def filter_tenders(q, state, source, category, fiscal_year, buyer, vendor, flag, above, sort, options):
     items = snapshot()[0]
     result = ranked(options)
     for key, val in (("state",state),("category",category),("fiscal_year",fiscal_year)):
@@ -188,7 +182,47 @@ def search(q: str = Query("", max_length=200), state: str = "", source: str = ""
     if sort != "flags":
         key = {"latest":"published_at","value":"inr","bids":"bidders"}[sort]
         result = sorted(result, key=lambda r:(r[key] is not None, r[key]), reverse=True)
+    return result
+
+
+@app.get("/api/tenders")
+def search(q: str = Query("", max_length=200), state: str = "", source: str = "", category: str = "",
+           fiscal_year: str = "", buyer: str = "", vendor: str = "",
+           flag: Literal["","0","1","2","3","4","5","any","none","missing"] = "",
+           above: int = Query(0, ge=0, le=10**15),
+           sort: Literal["flags","latest","value","bids"] = "flags",
+           page: int = Query(1, ge=1), size: int = Query(12, ge=1, le=100), options=Depends(settings)):
+    result = filter_tenders(q, state, source, category, fiscal_year, buyer, vendor, flag, above, sort, options)
     return {"total": len(result), "items": result[(page-1)*size:page*size]}
+
+
+def csv_cell(value):
+    text = "" if value is None else str(value)
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+@app.get("/api/tenders/export")
+def export_tenders(q: str = Query("", max_length=200), state: str = "", source: str = "", category: str = "",
+                   fiscal_year: str = "", buyer: str = "", vendor: str = "",
+                   flag: Literal["","0","1","2","3","4","5","any","none","missing"] = "",
+                   above: int = Query(0, ge=0, le=10**15),
+                   sort: Literal["flags","latest","value","bids"] = "flags", options=Depends(settings)):
+    import csv, io
+    result = filter_tenders(q, state, source, category, fiscal_year, buyer, vendor, flag, above, sort, options)
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["Tender ID", "Reference", "Title", "State", "Financial year", "Buyer", "Vendor",
+                     "Category", "Published", "Bidders", "Bidding window days", "Award (INR)", "Flags",
+                     "Checks evaluated"])
+    for r in result:
+        writer.writerow([
+            csv_cell(r["id"]), csv_cell(r["tender_ref"]), csv_cell(r["title"]), csv_cell(r["state"]),
+            csv_cell(r["fiscal_year"]), csv_cell(r["buyer"]), csv_cell(r["vendor"]), csv_cell(r["category"]),
+            csv_cell(r["published_at"]), r["bidders"], r["window_days"], r["inr"],
+            csv_cell("; ".join(NAMES[i] for i in r["flags"])), r["tested"]])
+    headers = {"Content-Disposition": 'attachment; filename="Paardarshi-tenders.csv"',
+               "Cache-Control": "no-store"}
+    return Response(out.getvalue(), media_type="text/csv; charset=utf-8", headers=headers)
 
 
 @app.get("/api/overview")

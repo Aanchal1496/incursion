@@ -82,8 +82,20 @@ export function useQueryForm() {
     router.push(withSettings('?' + params, current), { scroll: false })
   }
 }
+const viewParams: Record<number, string[]> = {
+  0: [],
+  1: ['q', 'state', 'fiscal_year', 'category', 'flag', 'source', 'buyer', 'vendor', 'above', 'sort', 'page'],
+  2: [],
+  3: ['id', 'pair', 'q', 'state', 'fiscal_year', 'category', 'flag', 'source', 'buyer', 'vendor', 'above', 'sort', 'page'],
+  4: ['state', 'q', 'category', 'fiscal_year', 'page', 'excluded'],
+  5: ['kind', 'q', 'state', 'fiscal_year', 'key', 'page'],
+  6: ['q', 'page'],
+  7: ['q', 'minimum', 'page', 'fiscal_year'],
+}
 export function href(p: URLSearchParams, view: number, values: Row = {}) {
-  const params = new URLSearchParams(p)
+  const keep = new Set([...settings, ...viewParams[view]])
+  const params = new URLSearchParams()
+  for (const [key, value] of p) if (keep.has(key)) params.set(key, value)
   params.set('view', paths[view])
   params.delete('id')
   params.delete('pair')
